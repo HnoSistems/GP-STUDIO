@@ -20,12 +20,12 @@ Por ese motivo el prototipo:
 1. Cierra **Valeton Suite** y la app del móvil (si están usando el puerto).
 2. Conecta el GP-5 por USB-C con un cable que soporte datos y enciéndelo.
 3. Usa **Chrome o Edge de escritorio**. Web MIDI requiere un contexto seguro (HTTPS o localhost); por eso se recomienda servir la carpeta en local:
-   - Ejecuta `serve.ps1` (PowerShell) y se abrirá `http://127.0.0.1:8765/`.
+   - Ejecuta `serve.ps1` (PowerShell) y se abrirá `http://127.0.0.1:numero`.
    - O desde PowerShell:
      ```powershell
-     & "C:\Users\SamHouse\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe" -m http.server 8765 --bind 127.0.0.1 --directory "C:\Users\SamHouse\Downloads\OTROS SOFTWARE\gp5_web_prototype"
+     & "C:\Users\"tupc"\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe" -m http.server numero --bind 127.0.0.1 --directory "el de su preferencia"
      ```
-     Luego abre `http://127.0.0.1:8765/`.
+     Luego abre `http://127.0.0.1:numero/`.
 4. Pulsa **Conectar GP-5** y concede el permiso **MIDI/SysEx** cuando el navegador lo pida.
 
 Abrir `index.html` directamente con doble clic puede funcionar según el navegador, pero si Web MIDI no está disponible usa el servidor local.
@@ -40,7 +40,7 @@ Es el permiso del **navegador**, no un error del GP-5 ni del protocolo.
    En Chrome también puedes ir a **Configuración → Privacidad y seguridad → Configuración de sitios → Permisos adicionales** y buscar MIDI.
 4. Vuelve a pulsar **Conectar GP-5**.
 
-El servidor debe seguir en `http://127.0.0.1:8765/`; no hace falta conectar el pedal para comprobar que la página carga.
+El servidor debe seguir en `http://127.0.0.1:numero/`; no hace falta conectar el pedal para comprobar que la página carga.
 
 ## Qué hace
 

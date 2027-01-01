@@ -1,0 +1,499 @@
+{
+  "brand": "HNO SISTEMS",
+  "title": "GP5-STUDIO V1",
+  "subtitle": "Manual de usuario",
+  "tagline": "Laboratorio y editor Web MIDI para Valeton GP-5",
+  "version": "Versión 1.0 · Diciembre de 2026",
+  "copyright": "© 2026 HNO SISTEMS. Todos los derechos reservados.",
+  "notice": "Prototipo experimental. Sin afiliación con Valeton/Hotone. Úsalo bajo tu responsabilidad.",
+  "sections": [
+    {
+      "id": "presentacion",
+      "title": "1. Presentación y alcance",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GP5-STUDIO V1 es una aplicación web local para consultar y manejar la Valeton GP-5 mediante Web MIDI. No requiere instalar software: se abre en Chrome o Edge de escritorio y se comunica con el pedal conectado por USB."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Laboratorio**: conexión, selección y lectura de presets, control en vivo de módulos, preset activo y monitor MIDI.",
+            "**Editor y Escenas**: patch actual, footswitches A–D, escenas por patch, cadena del patch y datos del editor.",
+            "**Apariencia**: color de acento, fondo y colores de títulos, subtítulos y campos.",
+            "**Ayuda**: este manual en una ventana modal y su versión PDF descargable."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La V1 **no guarda presets, no edita parámetros y no cambia modelos en la memoria del pedal**. Tampoco implementa ajustes Global, tap tempo, asignación CTL ni carga de IR/NAM. Los únicos cambios que envía al pedal son en vivo: selección de patch por Control Change CC#0 y ON/OFF de módulos por SysEx `11 49`. No incluye constructor de tramas ni envío SysEx crudo."
+        },
+        {
+          "type": "note",
+          "kind": "important",
+          "title": "Respaldo y riesgo de congelamiento",
+          "text": "Antes de experimentar, haz tu respaldo de presets desde Valeton Suite. El GP-5 puede congelarse al cambiar de patch por MIDI; evita ráfagas de cambios. Si se congela, desconéctalo del USB, apágalo y vuelve a encenderlo."
+        },
+        {
+          "type": "h3",
+          "text": "Inicio rápido"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Conecta el GP-5 por USB y cierra Valeton Suite y la app móvil.",
+            "Abre la V1 en Chrome o Edge, pulsa **Conectar GP-5** y concede el permiso MIDI/SysEx.",
+            "En **Presets**, pulsa **Leer nombres del GP-5**, filtra la lista y pulsa **Ir** en el patch deseado.",
+            "En **Preset activo**, pulsa **Leer estado actual** para consultar el número y el cuerpo del patch.",
+            "Cambia a **Editor y Escenas** para usar footswitches, escenas, cadena y copias JSON.",
+            "Usa **Ayuda** en la cabecera para abrir este manual o descargar el PDF."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conexion",
+      "title": "2. Requisitos y conexión",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Necesitas un ordenador de escritorio con Chrome o Edge, Web MIDI con SysEx y el GP-5 conectado por USB con un cable de datos. La conexión con el pedal no está pensada para Safari, Firefox, iPad, iPhone ni móviles."
+        },
+        {
+          "type": "p",
+          "text": "Usa una sola pestaña de la aplicación y cierra Valeton Suite, la app móvil y cualquier otro programa que esté usando el puerto MIDI del pedal."
+        },
+        {
+          "type": "table",
+          "headers": ["Control", "Qué hace", "Cómo usarlo"],
+          "widths": [1.35, 2.35, 2.35],
+          "rows": [
+            ["**Conectar GP-5**", "Solicita acceso Web MIDI con SysEx y abre los puertos de entrada y salida.", "Con el pedal conectado por USB, pulsa una vez y acepta el permiso del navegador."],
+            ["**Desconectar**", "Cierra los puertos MIDI y deja la interfaz sin conexión.", "Úsalo antes de cambiar de aplicación, de cable o de puerto."],
+            ["**Entrada / Salida**", "Muestra los puertos que la aplicación tiene abiertos.", "Debe indicar `GP-5` en la entrada y en la salida."],
+            ["**Control Change CC#0 · canal MIDI**", "Método fijo de selección de patches en esta versión.", "No se puede cambiar a SysEx en la V1."],
+            ["**Canal MIDI**", "Canal 1–16 que se usa para enviar CC#0.", "Déjalo en 1 o en el mismo canal configurado en el pedal. El GP-5 suele escuchar en el canal 1; si tienes Omni, también acepta ese modo."],
+            ["**Badge Conectado / Sin conexión**", "Resume el estado de la conexión.", "Míralo antes de usar cualquier control."]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "El selector de canal está deshabilitado mientras no hay conexión. El cambio de canal no se guarda en el pedal: solo afecta a los CC#0 que envía esta aplicación."
+        },
+        {
+          "type": "note",
+          "kind": "info",
+          "title": "Si el GP-5 no aparece",
+          "text": "Revisa que el cable sea de datos, que el pedal esté encendido, que Chrome/Edge tenga permiso MIDI, que no haya otra aplicación usando el puerto y que el puerto USB funcione con otros dispositivos."
+        },
+        {
+          "type": "h3",
+          "text": "Aviso de seguridad"
+        },
+        {
+          "type": "p",
+          "text": "El GP-5 puede congelarse al cambiar de patch por MIDI. La V1 evita los envíos automáticos y espera antes de verificar, pero no elimina el riesgo del firmware del pedal. Haz un respaldo desde Valeton Suite y evita pulsar selecciones en rápida sucesión."
+        }
+      ]
+    },
+    {
+      "id": "seleccion",
+      "title": "3. Selección de patches",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "El GP-5 **no usa Program Change** para seleccionar patches: usa **Control Change CC#0**. La V1 envía el mensaje `B0 00 <slot>` para el canal 1, donde el valor `<slot>` va de 0 a 99 y corresponde al patch 00–99."
+        },
+        {
+          "type": "table",
+          "headers": ["Control", "Qué hace", "Cómo usarlo"],
+          "widths": [1.45, 2.35, 2.25],
+          "rows": [
+            ["**Leer nombres del GP-5**", "Pide los 100 nombres de preset por SysEx (`12 40`).", "Pulsa una vez; arriba verás las tramas recibidas y los nombres encontrados."],
+            ["**Filtrar por número o nombre**", "Reduce la lista visible.", "Escribe un número o parte de un nombre en el campo de búsqueda."],
+            ["**Ir**", "Envía CC#0 con el slot de esa fila y verifica el resultado.", "Pulsa en la fila deseada. La aplicación espera, consulta el patch activo (`12 43`) y compara."],
+            ["**Leer estado actual**", "Consulta el número de patch y el cuerpo del patch activo.", "Está en la tarjeta **Preset activo** y en el Editor; sirve también como verificación manual."]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Una selección correcta muestra un mensaje de confirmación, por ejemplo «Patch 94 seleccionado y verificado». Si el pedal informa un número distinto, la V1 avisa y no da el cambio por bueno."
+        },
+        {
+          "type": "h3",
+          "text": "Si «Ir» no cambia el patch"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Comprueba que **Canal MIDI** sea 1 o el mismo que recibe el GP-5. Si el pedal tiene Omni, también funcionará.",
+            "En el pedal, entra en `Global → MIDI` y revisa **MIDI In Source**: debe admitir **USB** o **Mixed**, no solo TRS.",
+            "Revisa el canal de recepción del pedal y que no esté recibiendo por otra fuente.",
+            "Cierra Valeton Suite, la app móvil y otros clientes MIDI.",
+            "Confirma que el badge diga **Conectado** y que las lecturas SysEx funcionen.",
+            "No pulsar varias selecciones seguidas; espera a que termine la verificación."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La V1 no escanea presets automáticamente: cada cambio es una acción explícita. Seleccionar un patch cambia el patch activo en vivo, pero no guarda nada en la memoria del pedal."
+        },
+        {
+          "type": "note",
+          "kind": "important",
+          "title": "El método SysEx de selección no está disponible",
+          "text": "La interfaz no ofrece selección por SysEx `11 43` ni un constructor de tramas. Los botones usan CC#0 para cambiar de patch."
+        }
+      ]
+    },
+    {
+      "id": "modulos",
+      "title": "4. Módulos del preset activo",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La tarjeta **Módulos del preset activo** permite encender o apagar los diez bloques del patch que está activo en ese momento. Cada botón envía un SysEx `11 49` en vivo."
+        },
+        {
+          "type": "table",
+          "headers": ["Bloque", "Nombre en la V1", "Descripción"],
+          "widths": [0.7, 1.45, 3.35],
+          "rows": [
+            ["NR", "Noise Reduction", "Reducción de ruido."],
+            ["PRE", "Pre-efectos", "Bloque previo de efectos."],
+            ["DST", "Distorsión", "Distorsión u overdrive."],
+            ["AMP", "Amplificador", "Amplificador o preamplificador."],
+            ["CAB", "Pantalla / IR", "Pantalla o IR."],
+            ["EQ", "Ecualizador", "Ecualización."],
+            ["MOD", "Modulación", "Efectos de modulación."],
+            ["DLY", "Delay", "Retardo."],
+            ["RVB", "Reverb", "Reverb."],
+            ["N→S", "NAM / SnapTone", "Bloque N→S (NAM/SnapTone)."]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "El estado **no se lee automáticamente** en esta tarjeta. Son botones de mando, no un panel que refleje el estado real del pedal. Después de pulsar, el texto de estado indica «Módulo N → ON/OFF enviado», que confirma el envío, no la recepción."
+        },
+        {
+          "type": "p",
+          "text": "Si ya leíste el patch activo, la cadena del editor se actualiza localmente para reflejar el cambio. Esa actualización es una ayuda visual: para comprobar el estado del pedal, vuelve a leer el estado actual."
+        },
+        {
+          "type": "note",
+          "kind": "important",
+          "title": "Los cambios de módulos no se guardan",
+          "text": "El ON/OFF se aplica en vivo y no queda guardado en la memoria del GP-5. La V1 no tiene la función Save; si cambias de patch o apagas el pedal, ese cambio no persistirá."
+        }
+      ]
+    },
+    {
+      "id": "preset-activo",
+      "title": "5. Preset activo y monitor MIDI",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La tarjeta **Preset activo** muestra lo que se ha leído del pedal. Es la referencia para saber qué patch está activo y qué módulos contiene."
+        },
+        {
+          "type": "table",
+          "headers": ["Control", "Qué hace", "Cómo usarlo"],
+          "widths": [1.35, 2.3, 2.4],
+          "rows": [
+            ["**Leer estado actual**", "Consulta el número de patch activo (`12 43`) y lee su cuerpo (`12 41`).", "Pulsa el botón; espera la respuesta; revisa el resumen y el estado."],
+            ["**Ver cuerpo crudo (hex)**", "Despliega el cuerpo recibido en hexadecimal.", "Abre el desplegable. Es información de diagnóstico; no se edita."],
+            ["**Monitor MIDI**", "Muestra tramas recibidas (RX) y transmitidas (TX).", "Úsalo para comprobar que se envía CC#0 y que responde el `12 43`."],
+            ["**Auto-scroll**", "Mantiene visible la última entrada del monitor.", "Desactívalo si quieres revisar una zona concreta sin que se desplace."],
+            ["**Limpiar**", "Borra el historial visible del monitor.", "No cambia nada en el pedal."]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "El monitor registra lo que la aplicación envía y recibe, con etiquetas de selección y módulos. No es un simulador ni un constructor: no envía comandos por sí mismo y en la V1 no existe el envío de trama cruda."
+        },
+        {
+          "type": "h3",
+          "text": "Lectura del estado"
+        },
+        {
+          "type": "p",
+          "text": "«Leer estado actual» consulta primero el número de patch y después lee el cuerpo. La lectura no escribe en el pedal. Si los nombres de la lista no se han leído, puede aparecer el número de patch sin el nombre."
+        },
+        {
+          "type": "note",
+          "kind": "info",
+          "title": "Para diagnosticar una selección",
+          "text": "Si «Ir» muestra un error, pulsa «Leer estado actual» después de unos segundos y revisa el número que informa el pedal y lo que muestra su pantalla física."
+        }
+      ]
+    },
+    {
+      "id": "editor",
+      "title": "6. Editor y escenas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La pestaña **Editor y Escenas** reúne las herramientas de lectura, asignación y reproducción en vivo. La V1 no edita parámetros ni guarda en el pedal; el botón «Guardar en pedal (V2)» está deshabilitado como marcador de una función futura."
+        },
+        {
+          "type": "h3",
+          "text": "Patch actual"
+        },
+        {
+          "type": "table",
+          "headers": ["Control", "Qué hace", "Cómo usarlo"],
+          "widths": [1.25, 2.4, 2.4],
+          "rows": [
+            ["**Flechas ‹ ›**", "Seleccionan el patch anterior o siguiente.", "Pulsa una flecha; se usa el mismo CC#0 y la misma verificación que en «Ir»."],
+            ["**Selector Patch**", "Permite elegir un slot por número.", "Elige un patch de la lista y pulsa **Leer estado actual** si quieres cargar su cuerpo."],
+            ["**Leer estado actual**", "Consulta el número y lee el cuerpo del patch activo.", "Úsalo después de seleccionar o para refrescar la vista."],
+            ["**Leer nombres**", "Vuelve a pedir los 100 nombres.", "Úsalo si abriste la V1 sin haber leído los nombres."],
+            ["**Refrescar al seleccionar**", "Si está marcado, después de seleccionar lee también el cuerpo del patch.", "Déjalo desmarcado si quieres minimizar el tráfico MIDI."],
+            ["**Live**", "Activa el modo de actuación con atajos y bloqueos de escenas.", "Márcalo solo cuando quieras usar las teclas 1–8 y A–D."]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La línea de estado informa del resultado de la última acción. Los cambios de patch y los ON/OFF siguen siendo en vivo y no se guardan en la memoria del pedal."
+        },
+        {
+          "type": "h3",
+          "text": "Footswitches A–D"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Cada footswitch tiene un slot asignado y se guarda en este navegador, no en el pedal.",
+            "Pulsa **Asignar**, escribe un número de 0 a 99 y acepta. Deja el campo vacío para desasignarlo.",
+            "Pulsa la tarjeta de un footswitch asignado para cargar ese patch. Se usa el mismo CC#0 y verificación.",
+            "El LED de la tarjeta se ilumina cuando el slot asignado coincide con el patch activo conocido.",
+            "Si el slot asignado no se ha leído, aparece «Sin nombre», pero el número sigue siendo visible."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Escenas"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Cada patch tiene ocho escenas. En la V1 una escena guarda solo qué bloques están ON/OFF; no guarda parámetros ni cambia modelos.",
+            "Fuera de Live: pulsa una escena vacía para capturarla desde el estado actual; pulsa una escena llena para recordarla; usa la × para borrarla.",
+            "En Live: las escenas guardadas se recuerdan; no se pueden crear ni borrar.",
+            "Para capturar necesitas haber leído el patch activo. Si no hay patch reconocido, la cuadrícula muestra el aviso correspondiente.",
+            "Al recordar una escena se envían los diez ON/OFF. El campo **Gap** controla la pausa en milisegundos entre comandos (0–500; por defecto 30).",
+            "Las escenas se guardan en el navegador. Cambiar de navegador o borrar datos los pierde; no están en el pedal."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Cadena del patch"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Muestra los bloques en el orden de señal a partir del último patch leído.",
+            "Los bloques se muestran con su estado y sus datos de cadena; se puede hacer clic en un bloque para enviar ON/OFF en vivo.",
+            "Los números de la cadena son informativos y provienen del cuerpo del patch.",
+            "Cuando N→S está ON, el pedal trata AMP y CAB como bypass efectivo; la aplicación muestra el bit guardado de cada bloque y lo indica en la nota de la cadena."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Datos del editor"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Exportar escenas y A–D** descarga un archivo JSON con las escenas, las asignaciones de footswitches y el Gap.",
+            "**Importar…** carga un JSON y reemplaza los datos actuales del navegador. Usa solo archivos que conozcas.",
+            "La exportación es una copia de las herramientas del editor, no un respaldo de los presets del GP-5.",
+            "La V1 no escribe escenas, parámetros ni patches en la memoria del pedal."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apariencia",
+      "title": "7. Apariencia y accesibilidad visual",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Los botones **Color** y **Fondo** de la cabecera permiten adaptar la interfaz. Todas las preferencias visuales se guardan en este navegador, no en el pedal."
+        },
+        {
+          "type": "table",
+          "headers": ["Herramienta", "Qué permite", "Cómo usarla"],
+          "widths": [1.15, 2.5, 2.4],
+          "rows": [
+            ["**Color**", "Cambia el color de acento de botones, estados y focos.", "Elige con selector nativo, HEX o CMYK; pulsa **Aplicar**. **Color oficial** restaura el verde azulado oficial."],
+            ["**Fondo**", "Abre **Fondo y textos**.", "Elige fondo oficial, color HEX/CMYK, URL de imagen o imagen local."],
+            ["**Títulos / Subtítulos / Campos**", "Colores de texto opcionales para cada grupo.", "Marca la casilla del grupo y elige su color; si no la marcas, se conserva el color oficial."],
+            ["**Valores oficiales**", "Restaura el fondo y los colores de texto de la tarjeta Fondo.", "Pulsa dentro de **Fondo y textos**. No cambia el color de acento; para eso usa **Color oficial**."]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "El modo de fondo **Oficial** conserva el diseño original. **Color** usa un color plano; **URL** usa una imagen remota; **Imagen local** usa un archivo del equipo."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "La URL de fondo solo admite `http:` o `https:`.",
+            "La imagen local se convierte a JPEG con un máximo de 1920 píxeles de lado y se guarda en el almacenamiento del navegador. Si no cabe, se muestra un error y no se aplica.",
+            "En **Campos** se incluyen etiquetas, `input`, `select` y `textarea`.",
+            "CMYK es una conversión aproximada a sRGB para pantalla; no hay gestión de color con perfil ICC.",
+            "El fondo y los textos personalizados también se ven en las ventanas del manual, pero no modifican el pedal."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idioma-ayuda",
+      "title": "8. Idioma y Ayuda",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Idioma"
+        },
+        {
+          "type": "p",
+          "text": "El selector de idioma de la cabecera cambia la interfaz y los mensajes al instante. Están disponibles español, English, Português (Brasil), Français, Deutsch, Italiano, 日本語, 한국어 y 简体中文. La preferencia se guarda en este navegador."
+        },
+        {
+          "type": "h3",
+          "text": "Ayuda"
+        },
+        {
+          "type": "p",
+          "text": "El botón **Ayuda** de la cabecera despliega dos opciones: **Ver manual** y **Descargar PDF**. Se puede usar sin conectar el pedal."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Ver manual** abre este documento en una ventana modal responsive. Si el contenido no cabe, se despliega hacia abajo con su propia barra de desplazamiento.",
+            "**Descargar PDF** descarga la versión PDF del manual, con el título GP5-STUDIO V1 y la marca HNO SISTEMS.",
+            "La ventana se cierra con la ×, con **Cerrar**, con la tecla Escape o haciendo clic fuera del recuadro.",
+            "El manual está en español; la interfaz y los mensajes de la aplicación están disponibles en los nueve idiomas indicados.",
+            "El menú Ayuda no envía nada al pedal."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atajos",
+      "title": "9. Teclas y atajos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Los atajos solo funcionan en la pestaña **Editor y Escenas**, con el pedal conectado, el modo **Live** activado y sin el foco en un campo de texto o desplegable."
+        },
+        {
+          "type": "table",
+          "headers": ["Tecla", "Acción"],
+          "widths": [1.0, 5.0],
+          "rows": [
+            ["**1** a **8**", "Recuerda la escena correspondiente del patch activo."],
+            ["**A**, **B**, **C** o **D**", "Carga el patch asignado a ese footswitch."]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Las combinaciones con Ctrl, Alt o Meta se ignoran. Estas teclas controlan la aplicación; no se envían como notas ni mensajes MIDI al pedal."
+        }
+      ]
+    },
+    {
+      "id": "datos",
+      "title": "10. Datos guardados y privacidad",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Clave en localStorage", "Qué guarda"],
+          "widths": [2.1, 3.9],
+          "rows": [
+            ["`gp5_studio_v1_editor_data`", "Escenas, asignaciones de footswitches A–D y Gap."],
+            ["`gp5_studio_lang`", "Idioma elegido para la interfaz."],
+            ["`gp5_studio_accent`", "Color de acento personalizado."],
+            ["`gp5_studio_appearance`", "Fondo y colores de textos personalizados."]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La aplicación no tiene servidor ni telemetría. Los datos de configuración y las escenas quedan en el almacenamiento del navegador. La comunicación con el GP-5 es por Web MIDI; el PDF del manual se abre desde un archivo local."
+        },
+        {
+          "type": "p",
+          "text": "Si borras los datos del navegador, usas otro navegador o cambias de perfil, se pierden las escenas, asignaciones y preferencias locales. No están guardadas en el pedal."
+        },
+        {
+          "type": "note",
+          "kind": "important",
+          "title": "No es un respaldo de presets",
+          "text": "El JSON de escenas y footswitches no contiene los presets del GP-5. Para respaldar o guardar presets usa Valeton Suite."
+        },
+        {
+          "type": "p",
+          "text": "Los enlaces de créditos de la página abren sitios externos. El resto de la aplicación funciona sin conexión a internet una vez cargados los archivos locales."
+        }
+      ]
+    },
+    {
+      "id": "problemas",
+      "title": "11. Seguridad y solución de problemas",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Situación", "Causa probable", "Qué hacer"],
+          "widths": [1.55, 2.0, 2.45],
+          "rows": [
+            ["No aparece el GP-5 en los puertos", "Cable de carga, falta de permiso, otra app usando el puerto o navegador no compatible.", "Usa Chrome/Edge, cable de datos, cierra otras apps, vuelve a conectar y autoriza el permiso."],
+            ["El badge sigue en Sin conexión", "No se concedió Web MIDI o se cerró el puerto.", "Pulsa Conectar GP-5 y revisa el diálogo del navegador; recarga si es necesario."],
+            ["No aparecen los nombres", "No se pulsó Leer nombres o el SysEx no obtuvo respuesta.", "Pulsa Leer nombres, verifica la conexión y revisa el monitor."],
+            ["«Ir» no cambia el patch", "Canal MIDI distinto, MIDI In Source sin USB/Mixed, otro cliente MIDI o firmware que no responde.", "Usa canal 1 u Omni, activa MIDI In Source USB/Mixed, cierra Valeton Suite/app y vuelve a probar."],
+            ["La V1 informa un patch distinto", "La selección no se aplicó o la lectura aún es anterior.", "Mira la pantalla del pedal, pulsa Leer estado actual y revisa la verificación."],
+            ["Los módulos no parecen cambiar", "El panel no lee estado; el envío no tuvo efecto o el pedal está ocupado.", "Revisa el mensaje Enviado y el monitor; lee el estado actual; no envíes ráfagas."],
+            ["El GP-5 se congela", "Fallo conocido al cambiar de patch por MIDI.", "Desconecta el USB, apaga y enciende el pedal. Usa respaldo y evita ráfagas."],
+            ["Fondo o imagen no se aplica", "URL no válida, imagen demasiado grande o almacenamiento lleno.", "Usa http/https, prueba una imagen más pequeña o libera almacenamiento."],
+            ["El PDF no abre o no está", "Falta el archivo en la carpeta pdf junto a index.html o el servidor no sirve esa ruta.", "Mantén la carpeta pdf junto a index.html y sirve la carpeta raíz de la V1."]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "No incluye"
+        },
+        {
+          "type": "p",
+          "text": "La V1 no incluye: constructor de tramas SysEx, envío de trama cruda, selección por SysEx, escritura de presets o parámetros, respaldo de presets, actualización de firmware, ajustes Global, Tap tempo, asignación CTL, carga de IR/NAM ni edición de modelos."
+        }
+      ]
+    },
+    {
+      "id": "creditos",
+      "title": "12. Créditos y avisos",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**GP5-STUDIO V1** es un prototipo experimental no oficial. No está afiliado ni respaldado por Valeton/Hotone. Valeton, Hotone y GP-5 son marcas de sus respectivos propietarios."
+        },
+        {
+          "type": "p",
+          "text": "© 2026 HNO SISTEMS. Todos los derechos reservados."
+        },
+        {
+          "type": "p",
+          "text": "El protocolo SysEx y la documentación comunitaria se apoyan en el trabajo de rvalladares, drewmerc302/valeton-gp50, OpenGP5 y gp5-wc. Usa esta aplicación y el manual bajo tu responsabilidad."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "https://rvalladares.com/gp5/sysex.php",
+            "https://github.com/drewmerc302/valeton-gp50",
+            "https://opengp5.github.io/docs/platform/protocols/",
+            "https://github.com/helvecioneto/gp5-wc"
+          ]
+        }
+      ]
+    }
+  ]
+}

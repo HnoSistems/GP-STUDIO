@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GP Studio 1.8 — Manual de usuario</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07090c;
+      --panel: #10151c;
+      --line: rgba(255, 255, 255, .12);
+      --ink: #eee7da;
+      --soft: #b9b1a3;
+      --muted: #858d98;
+      --accent: #ffb04a;
+      --accent-soft: rgba(255, 176, 74, .12);
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 34px 26px 64px;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: "Segoe UI", "Bahnschrift", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); }
+    header { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .kicker { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 8px 0 4px; font-size: 34px; line-height: 1.1; }
+    .sub { color: var(--soft); font-size: 14px; }
+    .meta { margin-top: 10px; color: var(--muted); font-size: 11px; }
+    .notice {
+      margin: 20px 0 24px;
+      padding: 13px 15px;
+      border: 1px solid rgba(255, 176, 74, .35);
+      border-radius: 10px;
+      color: #e6d8bd;
+      background: var(--accent-soft);
+      font-size: 12px;
+    }
+    nav.toc {
+      margin: 20px 0 28px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+    nav.toc strong { display: block; margin-bottom: 8px; color: var(--accent); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    nav.toc ol { margin: 0 0 0 20px; padding: 0; columns: 2; column-gap: 30px; color: var(--soft); font-size: 12px; }
+    nav.toc li { margin: 3px 0; break-inside: avoid; }
+    section { scroll-margin-top: 18px; }
+    h2 { margin: 30px 0 8px; padding-top: 13px; border-top: 1px solid var(--line); font-size: 21px; line-height: 1.3; }
+    h3 { margin: 18px 0 5px; color: var(--accent); font-size: 14px; }
+    p { margin: 8px 0; }
+    ul, ol { margin: 8px 0 12px 22px; padding: 0; }
+    li { margin: 4px 0; }
+    code { padding: 1px 4px; border: 1px solid rgba(255, 176, 74, .25); border-radius: 4px; color: var(--accent); background: rgba(255, 176, 74, .07); font-family: Consolas, monospace; font-size: 12px; }
+    table { width: 100%; margin: 12px 0 18px; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--accent); background: var(--accent-soft); }
+    .note { padding: 10px 12px; border-left: 3px solid var(--accent); background: rgba(255, 255, 255, .03); color: var(--soft); font-size: 12px; }
+    footer { margin-top: 38px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    @media print {
+      :root { color-scheme: light; --bg: #fff; --ink: #151515; --soft: #3d3d3d; --muted: #666; --accent: #b55a00; --accent-soft: #fff4e4; --line: #d9d4ca; --panel: #fbf8f2; }
+      html, body { background: #fff; color: #151515; }
+      body { max-width: none; padding: 0; font-size: 11pt; line-height: 1.5; }
+      h1 { font-size: 27pt; }
+      h2 { page-break-after: avoid; }
+      nav.toc ol { columns: 2; }
+      a { color: #b55a00; text-decoration: none; }
+      .notice { color: #5b3900; }
+      code { color: #8a4300; background: #fff7ea; }
+      section { break-inside: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="kicker">Manual de usuario</div>
+    <h1>GP Studio 1.8.0</h1>
+    <div class="sub">Rig visual y editor WebMIDI para Valeton GP-5 y GP-180</div>
+    <div class="meta">Hno. Sistem · Diciembre de 2026 · Prototipo no oficial · Manual en español</div>
+  </header>
+
+  <div class="notice">
+    <strong>Antes de conectar:</strong> cierra Valeton Suite y la app móvil del pedal. La edición se hace en vivo y no guarda presets en la memoria del equipo. Haz tu respaldo desde Valeton Suite. El DSP mostrado por GP Studio es una estimación local, no una lectura del GP-180.
+  </div>
+
+  <nav class="toc" aria-label="Contenido">
+    <strong>Contenido</strong>
+    <ol>
+      <li><a href="#presentacion">Presentación</a></li>
+      <li><a href="#conexion">Conexión</a></li>
+      <li><a href="#rig">RIG, presets y cadena</a></li>
+      <li><a href="#bloques">Bloques, modelos y controles</a></li>
+      <li><a href="#mover">Mover bloques</a></li>
+      <li><a href="#dsp">DSP estimado</a></li>
+      <li><a href="#monitor">Monitor MIDI</a></li>
+      <li><a href="#escenas">Escenas locales</a></li>
+      <li><a href="#apariencia">Fondo y Tema</a></li>
+      <li><a href="#idioma">Idioma y Ayuda</a></li>
+      <li><a href="#datos">Datos, seguridad y límites</a></li>
+      <li><a href="#creditos">Créditos</a></li>
+    </ol>
+  </nav>
+
+  <section id="presentacion">
+    <h2>1. Presentación</h2>
+    <p>GP Studio es una aplicación web local con apariencia de rig para consultar y editar en vivo los Valeton GP-5 y GP-180 por USB-MIDI. No necesita backend, cuenta, API key ni conexión a internet.</p>
+    <p>La interfaz se compone de una pantalla azul, una pedalboard con la cadena real, un bloque activo con modelos y perillas, escenas locales y una biblioteca de presets. El botón de engranaje junto a IDEAS abre los ajustes de apariencia, idioma y ayuda.</p>
+    <div class="note">La edición, el bypass, el orden de bloques y el cambio de preset son en vivo. No se envía ninguna orden de guardado de preset a la memoria del pedal.</div>
+  </section>
+
+  <section id="conexion">
+    <h2>2. Conexión</h2>
+    <ol>
+      <li>Cierra Valeton Suite y la app móvil del pedal.</li>
+      <li>Conecta el pedal por un cable USB de datos y enciéndelo.</li>
+      <li>Abre GP Studio en Chrome o Edge de escritorio.</li>
+      <li>Pulsa <strong>CONECTAR MIDI</strong> y acepta el permiso MIDI/SysEx.</li>
+    </ol>
+    <p>La detección usa los nombres <code>GP-5 0</code>/<code>GP-5 1</code> y <code>Valeton GP-180 Subdevice 0</code>/<code>Subdevice 1</code>. En el diálogo de Detección MIDI se pueden ver los puertos, el firmware leído, el patch activo y los avisos de lectura.</p>
+    <p>La app consulta el pedal cada pocos segundos. Si cambias de preset, activas o desactivas un bloque o cambias un parámetro físicamente, la pantalla se actualiza.</p>
+  </section>
+
+  <section id="rig">
+    <h2>3. RIG, presets y cadena</h2>
+    <p>La pantalla azul muestra el dispositivo, el nombre del preset, el número de patch, el bloque seleccionado, la escena local activa y, en GP-180, el DSP estimado.</p>
+    <ul>
+      <li>Los botones anteriores/siguientes cambian el preset en el pedal.</li>
+      <li>La biblioteca lateral permite buscar por nombre o número y seleccionar un preset con un toque.</li>
+      <li>La pedalboard muestra la cadena real del patch activo, con sus modelos y su estado ON/OFF.</li>
+      <li>Toca un pedal para seleccionarlo y editar su bloque activo.</li>
+      <li>El LED de cada pedal cambia el bypass en vivo.</li>
+    </ul>
+    <p>La biblioteca solo contiene los nombres leídos del pedal; no inventa datos cuando no hay conexión.</p>
+  </section>
+
+  <section id="bloques">
+    <h2>4. Bloques, modelos y controles</h2>
+    <p>Al seleccionar un pedal, el panel <strong>BLOQUE ACTIVO</strong> muestra su modelo. El desplegable de modelo está disponible para todos los bloques, incluido AMP.</p>
+    <ul>
+      <li>Doble clic en cualquier pedal (incluido AMP) abre la ventana modal de modelos.</li>
+      <li>La modal incluye búsqueda y muestra el modelo actual.</li>
+      <li>Al elegir un modelo, la modal se cierra, se envía el cambio al pedal y se relee el patch.</li>
+      <li>Las perillas envían el parámetro al soltar o con el teclado. Usan el <code>algId</code> real del catálogo.</li>
+      <li>La cabecera de <strong>PARÁMETROS</strong> permite elegir <strong>Perillas</strong> o <strong>Faders</strong>. El cambio es solo de representación local: no escribe en el pedal, conserva el valor y se recuerda en el navegador.</li>
+      <li>En vista de faders se puede hacer clic en la pista para colocar un valor y arrastrar; el teclado usa las mismas teclas que las perillas.</li>
+      <li>El <strong>MOVER</strong> del bloque activo sirve para reordenar en GP-180; en GP-5 aparece deshabilitado con aviso.</li>
+    </ul>
+    <h3>Atajos de perillas y faders</h3>
+    <ul>
+      <li>Arrastrar verticalmente, o flechas izquierda/derecha.</li>
+      <li>En faders, clic en la pista para colocar un valor.</li>
+      <li>Re Pág./Av Pág. para saltos grandes.</li>
+      <li>Inicio/Fin para mínimo/máximo.</li>
+    </ul>
+    <p>Los valores de parámetros se leen desde el patch y se confirman al releer. Al cambiar de modelo, el pedal puede reinicializar parámetros, por eso GP Studio vuelve a leer.</p>
+  </section>
+
+  <section id="mover">
+    <h2>5. Mover bloques</h2>
+    <p>En GP-180, los botones laterales <strong>MOVER</strong> envían el comando comunitario <code>0x3034</code> con los 12 módulos en su nuevo orden. La app relee la cadena y verifica que el resultado coincida.</p>
+    <ul>
+      <li>El bloque seleccionado sigue siendo el mismo después de moverlo.</li>
+      <li>En los extremos de la cadena, el botón correspondiente se deshabilita.</li>
+      <li>GP-5 no tiene un comando en vivo documentado para reordenar; sus botones quedan deshabilitados.</li>
+    </ul>
+    <div class="note">El reordenamiento está validado en el proyecto comunitario GP-150; falta confirmarlo en un GP-180 físico propio.</div>
+  </section>
+
+  <section id="dsp">
+    <h2>6. DSP estimado</h2>
+    <p>El GP-180 muestra un indicador de DSP con icono de memoria y porcentaje. Como el protocolo comunitario no entrega el porcentaje real, GP Studio lo estima localmente.</p>
+    <ul>
+      <li>Normal: menos de 60 %.</li>
+      <li>Media-alta: de 60 % a 84 %.</li>
+      <li>Crítica: 85 % o más.</li>
+      <li>Si un modelo haría superar el 100 % estimado, aparece atenuado con <strong>DSP INSUF.</strong> y no se puede elegir.</li>
+    </ul>
+    <p>La estimación suma un coste base por tipo de bloque y por parámetro. No es una medición del aparato ni reproduce su apagado automático de módulos. Si el indicador está alto, desactiva bloques pesados para liberar recursos.</p>
+  </section>
+
+  <section id="monitor">
+    <h2>7. Monitor MIDI</h2>
+    <p>Haz doble clic en cualquier parte de la pantalla azul. El contenido del LCD se copia como cabecera y debajo aparece el Monitor MIDI.</p>
+    <ul>
+      <li><strong>Auto-scroll:</strong> mantiene el registro al final.</li>
+      <li><strong>Limpiar:</strong> borra las entradas del monitor.</li>
+      <li>El registro muestra TX/RX, hora, hexadecimal y una interpretación breve.</li>
+      <li>Se guardan hasta 500 entradas en memoria. No se escriben en localStorage.</li>
+    </ul>
+    <p>Mientras el modal está abierto, el sondeo sigue generando tráfico. El monitor es una herramienta de diagnóstico; no envía comandos por sí solo.</p>
+  </section>
+
+  <section id="escenas">
+    <h2>8. Escenas locales</h2>
+    <p>Cada preset tiene ocho escenas locales. Una escena vacía captura el estado ON/OFF actual; una llena lo recuerda. La × borra la escena.</p>
+    <ul>
+      <li>Las escenas guardan solo bloques ON/OFF, no parámetros, modelos ni orden.</li>
+      <li>Viven en el navegador, bajo <code>gp_studio_scenes_v1</code>.</li>
+      <li>No se escriben en el pedal.</li>
+      <li>Los botones de exportar/importar descargan o reemplazan todas las escenas locales en JSON.</li>
+      <li>La importación acepta también el formato de escenas de GP-5 Studio V2.</li>
+    </ul>
+    <div class="note">No se pueden recuperar escenas locales si se borran los datos del navegador y no se exportó una copia.</div>
+  </section>
+
+  <section id="apariencia">
+    <h2>9. Fondo y Tema</h2>
+    <p>El engranaje abre el drawer de ajustes con las pestañas <strong>Fondo</strong>, <strong>Tema</strong>, <strong>Idioma</strong> y <strong>Ayuda</strong>.</p>
+    <h3>Fondo</h3>
+    <ul>
+      <li>Oficial: el fondo definido por el tema actual.</li>
+      <li>Color: un color sólido para el fondo.</li>
+      <li>URL: una imagen remota http/https.</li>
+      <li>Imagen local: una imagen del equipo, redimensionada y guardada en el navegador.</li>
+    </ul>
+    <p>Los colores aceptan HEX de 3/6 dígitos o CMYK entre 0 y 100. <strong>Aplicar</strong> guarda el cambio; <strong>Valores oficiales</strong> vuelve al fondo oficial del tema actual.</p>
+    <h3>Tema</h3>
+    <p>La pestaña Tema tiene dos partes y se aplica en vivo:</p>
+    <ol>
+      <li><strong>Modelo.</strong> Se elige una de las cuatro formas de la unidad: <strong>Default</strong>, <strong>Rack</strong>, <strong>Pedalera de piso</strong> o <strong>Sistema modular</strong>. Las tres nuevas conservan todos los controles reales: perillas, bypass, selector de modelo, escenas, biblioteca, monitor y ajustes. El Rack adopta la consola de la propuesta: orejas exteriores, pantalla grande a la izquierda, bloque activo y parámetros al centro, escenas a la derecha y cadena inferior; la pantalla muestra la imagen del bloque activo.</li>
+      <li><strong>Color.</strong> Al elegir el modelo aparecen sus siete imágenes de color: <strong>Plateado</strong>, <strong>Blanco</strong>, <strong>Azul</strong>, <strong>Verde</strong>, <strong>Dorado</strong>, <strong>Rosado</strong> y <strong>Naranja</strong>. Al tocar una imagen se aplica a la unidad completa: chasis, materiales, LCD, acento y paneles.</li>
+    </ol>
+    <p>El color elegido se mantiene al cambiar de modelo. La galería se guarda en <code>docs/themes/models/</code> y las preferencias en <code>gp_studio_model</code> y <code>gp_studio_theme</code>. El tema inicial es Default + Plateado.</p>
+    <p>La antigua pestaña Color, con selector HEX/CMYK y acentos sueltos, se retiró. El fondo personalizado sigue disponible en Fondo; la sección Textos (títulos, subtítulos y campos) también se retiró.</p>
+  </section>
+
+  <section id="idioma">
+    <h2>10. Idioma y Ayuda</h2>
+    <p>El selector de Idioma contiene español, inglés, portugués de Brasil, francés, alemán, italiano, japonés, coreano y chino simplificado. La interfaz se actualiza al instante y la preferencia queda en <code>gp_studio_lang</code>.</p>
+    <p>La pestaña Ayuda abre este manual en un visor y ofrece la descarga del PDF. El manual está en español; el visor y los botones siguen el idioma elegido.</p>
+    <p>Las traducciones de la interfaz se generaron con apoyo automático y revisión básica; pueden requerir ajustes de terminología o estilo antes de una publicación.</p>
+    <p>El botón <strong>Acerca de</strong> del pie muestra versión, autor, dispositivos soportados, créditos y avisos de uso.</p>
+  </section>
+
+  <section id="datos">
+    <h2>11. Datos, seguridad y límites</h2>
+    <table>
+      <thead><tr><th>Dato</th><th>Dónde se guarda</th></tr></thead>
+      <tbody>
+        <tr><td>Escenas locales</td><td><code>localStorage</code>, clave <code>gp_studio_scenes_v1</code></td></tr>
+        <tr><td>Modelo del tema</td><td><code>localStorage</code>, clave <code>gp_studio_model</code></td></tr>
+        <tr><td>Color del tema</td><td><code>localStorage</code>, clave <code>gp_studio_theme</code></td></tr>
+        <tr><td>Fondo</td><td><code>localStorage</code>, clave <code>gp_studio_appearance</code></td></tr>
+        <tr><td>Idioma</td><td><code>localStorage</code>, clave <code>gp_studio_lang</code></td></tr>
+        <tr><td>Vista de parámetros</td><td><code>localStorage</code>, clave <code>gp_studio_param_view</code></td></tr>
+        <tr><td>Monitor MIDI</td><td>Solo memoria de la sesión</td></tr>
+        <tr><td>DSP estimado</td><td>Cálculo local en memoria</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>No se guardan presets ni parámetros en la memoria del pedal.</li>
+      <li>Los cambios en vivo se pierden si cambias de preset sin guardar en el pedal.</li>
+      <li>GP-5 no tiene comando en vivo documentado para mover bloques.</li>
+      <li>El DSP es una estimación, no una lectura real.</li>
+      <li>Las escrituras de modelo/parámetro en GP-5 y el reordenamiento GP-180 están pendientes de validar en hardware real.</li>
+      <li>No se muestran datos demo: sin conexión, la pantalla lo indica.</li>
+    </ul>
+    <div class="note">No uses GP Studio para escribir presets en la memoria del pedal sin un respaldo previo y una prueba en un slot sacrificial.</div>
+  </section>
+
+  <section id="creditos">
+    <h2>12. Créditos</h2>
+    <p>GP Studio es un prototipo no oficial de Hno. Sistem, sin afiliación con Valeton o Hotone.</p>
+    <p>Protocolo comunitario: <a href="https://rvalladares.com/gp5/sysex.php" target="_blank" rel="noreferrer">rvalladares</a> · <a href="https://github.com/drewmerc302/valeton-gp50" target="_blank" rel="noreferrer">drewmerc302</a> · <a href="https://opengp5.github.io/docs/platform/protocols/" target="_blank" rel="noreferrer">OpenGP5</a> · <a href="https://github.com/helvecioneto/gp5-wc" target="_blank" rel="noreferrer">gp5-wc</a>.</p>
+    <p>Las imágenes de dispositivos y efectos son arte propio de GP Studio (dirección Clean Rig). No provienen de Valeton Suite. El catálogo y los algId sí se derivaron de datos de Valeton Suite; consulta <code>ATTRIBUTION.md</code>.</p>
+<p>El código y el arte propios están bajo licencia MIT; consulta <code>LICENSE</code> y <code>NOTICE</code>. Los datos de catálogo derivados de Valeton Suite se mantienen con el riesgo residual documentado en <code>NOTICE</code>; no hay una autorización expresa de Valeton.</p>
+    <p>Herramientas comunitarias consultadas para el protocolo y la edición: majabojarska/Valeton-GP180-Rev-Eng, VLTN-Tone-Studio, lucanenni/valeton-gp150-editor, GP-5 Studio V1/V2/V3 y las referencias de Valeton Suite.</p>
+    <p>El mapa del proyecto se genera con Graphify y se conserva en <code>graphify-out/</code>.</p>
+  </section>
+
+  <footer>
+    GP Studio 1.8.0 · Manual de usuario · Hno. Sistem · Diciembre de 2026
+  </footer>
+</body>
+</html>

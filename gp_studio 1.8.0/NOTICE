@@ -1,0 +1,27 @@
+# NOTICE — GP Studio 1.8.0
+
+Este archivo separa el trabajo propio de GP Studio de los materiales de terceros y documenta el riesgo residual del proyecto. No es asesoría legal.
+
+## Código, documentación y arte propios
+
+El código fuente, la interfaz, los iconos, el logotipo, la documentación, el manual y el arte de efectos y dispositivos de esta versión fueron creados por **Hno. Sistem** y se distribuyen bajo la licencia MIT incluida en `LICENSE`.
+
+Las 19 imágenes de efectos y las 2 imágenes de dispositivo de `assets/` usan la dirección visual Clean Rig y son arte propio. Las capturas de documentación de esta versión también usan ese arte. No hay renders de Valeton Suite en la 1.8.0.
+
+## Datos derivados de Valeton Suite
+
+Los archivos `js/real-catalog.js` y `js/real-param-index.js` contienen nombres de modelos, rangos de parámetros y `algId` derivados de los datos de **Valeton Suite 2.1.0**. No son código propio ni están cubiertos por `LICENSE`.
+
+Valeton no ha dado una autorización expresa para redistribuir esos datos. El mantenedor ha decidido conservarlos para no perder compatibilidad y asume el riesgo residual, siguiendo el mismo enfoque práctico que proyectos comunitarios como [`valeton-gp50`](https://github.com/drewmerc302/valeton-gp50), que también publican un catálogo de modelos derivado y documentan ese punto. Esta decisión no afirma permiso de Valeton ni equivale a una revisión legal. Si una publicación necesita menor riesgo, reemplaza estos archivos por datos propios o solicita autorización.
+
+## Marcas y compatibilidad
+
+Valeton, GP-5 y GP-180 pertenecen a sus titulares. GP Studio no está afiliado ni patrocinado por Valeton. Los nombres se usan únicamente para identificar compatibilidad con esos equipos y sus modelos de efectos. GP Studio no usa logos oficiales de Valeton ni presenta el proyecto como una aplicación oficial.
+
+## Referencias comunitarias
+
+La implementación de protocolos se apoya en documentación y proyectos comunitarios citados en `ATTRIBUTION.md` y el README. No se distribuye firmware de Valeton ni código propietario de la Suite. Las licencias de esos proyectos comunitarios corresponden a sus autores.
+
+## Contacto por derechos
+
+Si eres titular de derechos y consideras que algún material debe retirarse o corregirse, contacta al mantenedor mediante el repositorio donde se publique el proyecto.

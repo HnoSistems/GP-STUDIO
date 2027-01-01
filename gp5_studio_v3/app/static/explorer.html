@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GP-50 Preset Explorer</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/accent_theme.css" />
+  <link rel="stylesheet" href="/static/appearance_theme.css" />
+</head>
+<body>
+  <header>
+    <nav class="top-nav">
+      <div class="brand">
+        <div class="brand-logo">V</div>
+        <div><div class="brand-name">Valeton Companion</div><div class="brand-sub">GP-5 &amp; GP-50</div></div>
+      </div>
+      <div class="nav-pills">
+        <a href="/explorer" class="active">Preset Explorer</a>
+        <a href="/device">Captures &amp; IRs</a>
+        <a href="/">Preset Converter</a>
+      </div>
+      <div class="nav-spacer"></div>
+      <button type="button" id="theme-toggle" class="theme-toggle">☾ Dark</button>
+    </nav>
+  </header>
+  <div class="page-head">
+    <h1>Preset Explorer <span id="device-badge" class="device-badge" hidden></span></h1>
+    <p class="subtitle">Browse, filter, and edit every preset on your device.</p>
+  </div>
+
+  <main class="explorer-main">
+    <!-- device status / scan control -->
+    <div id="device-header">
+      <!-- shown once presets are loaded -->
+      <div id="device-bar" class="device-bar" hidden>
+        <span id="device-status-text" class="device-status-text"></span>
+        <div class="nav-spacer"></div>
+        <button type="button" id="device-conn" class="device-conn" title="Click to re-check the device connection">○ Checking…</button>
+        <button type="button" id="scan-btn" class="scan-btn">⟳ Rescan device</button>
+      </div>
+      <!-- shown when nothing is loaded yet (first run) -->
+      <div id="empty-hero" class="empty-hero card" hidden>
+        <div class="empty-hero-icon">🎸</div>
+        <h2>Load your presets</h2>
+        <p>Connect your GP-50 over USB with Valeton Suite closed, then scan to pull all
+          100 presets into the editor. It takes about a minute and reads one preset at a time.</p>
+        <button type="button" id="scan-btn-hero" class="scan-btn primary">⟳ Scan device</button>
+      </div>
+      <!-- shared scan progress (either state) -->
+      <div id="scan-progress" class="scan-progress" hidden>
+        <div class="scan-bar"><div id="scan-fill" class="scan-fill"></div></div>
+        <span id="scan-status" class="subtitle"></span>
+      </div>
+    </div>
+
+    <section class="card filter-card">
+      <div class="lib-head">
+        <input type="search" id="preset-search" placeholder="Search presets, models, types&hellip;" class="lib-search" />
+        <span id="result-count" class="subtitle"></span>
+      </div>
+      <div class="filter-row">
+        <div id="filter-bar" class="filter-bar"></div>
+        <label class="official-toggle" title="Show the real gear a model is based on (Green OD → Ibanez TS808) where known">
+          <span>Show real hardware names</span>
+          <input type="checkbox" id="official-toggle" checked />
+          <span class="switch-ui"></span>
+        </label>
+      </div>
+      <div id="active-filters" class="active-filters"></div>
+      <div class="saved-row">
+        <button type="button" id="save-filter" class="linkish" disabled>★ Save this filter set</button>
+        <div id="saved-filters" class="saved-filters"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <ul id="preset-list" class="preset-list"></ul>
+      <p id="preset-empty" class="subtitle" hidden>No presets match these filters.</p>
+    </section>
+  </main>
+
+  <script src="/static/theme.js"></script>
+  <script src="/static/accent_theme.js"></script>
+  <script src="/static/appearance_theme.js"></script>
+  <script src="/static/error_report.js"></script>
+  <script src="/static/env_check.js"></script>
+  <script src="/static/ui_core.js"></script>
+  <script src="/static/prst.js"></script>
+  <script src="/static/patchlib.js"></script>
+  <script src="/static/webmidi_device.js"></script>
+  <script src="/static/webmidi_write.js"></script>
+  <script src="/static/device_bridge.js"></script>
+  <script src="/static/static_api.js"></script>
+  <script src="/static/explorer.js"></script>
+</body>
+</html>

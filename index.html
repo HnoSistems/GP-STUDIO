@@ -25,7 +25,7 @@
       </div>
 
       <div class="top-meta" aria-label="Resumen de la presentación">
-        <span class="status-pill"><i aria-hidden="true"></i> 6 proyectos</span>
+        <span class="status-pill"><i aria-hidden="true"></i> 3 fases</span>
         <span class="author-tag">HNO. Sistems</span>
       </div>
     </header>
@@ -52,79 +52,142 @@
           <div class="board-head">
             <div>
               <span class="kicker">Archivo de versiones</span>
-              <h1>Proyectos realizados</h1>
-              <p>Seis etapas del rig, ordenadas de la más antigua a la más reciente.</p>
+              <h1>Fases del proyecto</h1>
+              <p>Tres etapas del rig. Cada fase reúne sus propias versiones.</p>
             </div>
-            <span class="count-pill">01 — 06</span>
+            <span class="count-pill">01 — 03</span>
           </div>
 
-          <div class="project-grid">
-            <a class="project-button" data-project="prototype" href="https://hnosistems.github.io/GP-STUDIO/gp5_web_prototype" target="_blank" rel="noopener">
-              <span class="project-icon" aria-hidden="true">
+          <div class="phase-grid" role="tablist" aria-label="Fases de proyectos">
+            <button type="button" class="phase-button is-active" role="tab" id="phaseTabPrototype" data-phase="prototype" aria-selected="true" aria-controls="phasePrototype">
+              <span class="phase-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.8 2.4 4.2 5.2 4.2 8.5S14.8 18.1 12 20.5M12 3.5C9.2 5.9 7.8 8.7 7.8 12s1.4 6.1 4.2 8.5"/></svg>
               </span>
-              <span class="project-copy">
-                <strong>GP5 Web Prototype</strong>
-                <small>gp5_web_prototype</small>
+              <span class="phase-copy">
+                <span class="phase-kicker">Fase 01</span>
+                <strong>Fase Prototipo</strong>
+                <small>Prototipo web · GP5 Studio V1, V2 y V3</small>
               </span>
-              <span class="project-number">01</span>
-            </a>
+              <span class="phase-count"><b>4</b><small>proyectos</small></span>
+            </button>
 
-            <a class="project-button" data-project="v1" href="https://hnosistems.github.io/GP-STUDIO/gp5_studio_v1" target="_blank" rel="noopener">
-              <span class="project-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v5.2L4.7 18a2 2 0 0 0 1.7 3h11.2a2 2 0 0 0 1.7-3L14 8.2V3"/><path d="M7 15h10"/></svg>
-              </span>
-              <span class="project-copy">
-                <strong>GP5 Studio V1</strong>
-                <small>gp5_studio_v1</small>
-              </span>
-              <span class="project-number">02</span>
-            </a>
-
-            <a class="project-button" data-project="v2" href="" target="_blank" rel="noopener">
-              <span class="project-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="m7.5 9 3 3-3 3M13 15h3.5"/></svg>
-              </span>
-              <span class="project-copy">
-                <strong>GP5 Studio V2</strong>
-                <small>gp5_studio_v2</small>
-              </span>
-              <span class="project-number">03</span>
-            </a>
-
-            <a class="project-button" data-project="v3" href="" target="_blank" rel="noopener" title="V3 requiere el servidor local de INICIAR_V3.bat">
-              <span class="project-icon" aria-hidden="true">
+            <button type="button" class="phase-button" role="tab" id="phaseTabInitial" data-phase="initial" aria-selected="false" aria-controls="phaseInitial">
+              <span class="phase-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.4" y="9.4" width="5.2" height="5.2" rx="1"/><path d="M9 2.4v3.6M12 2.4v3.6M15 2.4v3.6M9 18v3.6M12 18v3.6M15 18v3.6M2.4 9h3.6M2.4 12h3.6M2.4 15h3.6M18 9h3.6M18 12h3.6M18 15h3.6"/></svg>
               </span>
-              <span class="project-copy">
-                <strong>GP5 Studio V3</strong>
-                <small>gp5_studio_v3 · servidor local</small>
+              <span class="phase-copy">
+                <span class="phase-kicker">Fase 02</span>
+                <strong>Fase Inicial</strong>
+                <small>GP Studio 1.8.0</small>
               </span>
-              <span class="project-number">04</span>
-            </a>
+              <span class="phase-count"><b>1</b><small>proyecto</small></span>
+            </button>
 
-            <a class="project-button" data-project="v180" href="" target="_blank" rel="noopener">
-              <span class="project-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><rect x="14" y="14" width="6" height="6" rx="1.2"/></svg>
-              </span>
-              <span class="project-copy">
-                <strong>GP Studio 1.8.0</strong>
-                <small>gp_studio 1.8.0</small>
-              </span>
-              <span class="project-number">05</span>
-            </a>
-
-            <a class="project-button is-current" data-project="current" href="" target="_blank" rel="noopener">
-              <span class="project-icon" aria-hidden="true">
+            <button type="button" class="phase-button is-upcoming" role="tab" id="phaseTabCurrent" data-phase="current" aria-selected="false" aria-controls="phaseCurrent">
+              <span class="phase-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="m12 3 1.9 5.4L19 10l-5.1 1.6L12 17l-1.9-5.4L5 10l5.1-1.6L12 3Z"/><path d="m19 15 .7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z"/></svg>
               </span>
-              <span class="project-copy">
-                <strong>GP Studio VA</strong>
-                <small>gp_studio · versión actual</small>
+              <span class="phase-copy">
+                <span class="phase-kicker">Fase 03</span>
+                <strong>Versión Actualizada</strong>
+                <small>Reservada para la próxima versión publicada</small>
               </span>
-              <span class="project-badge">ACTUAL</span>
-              <span class="project-number">06</span>
-            </a>
+              <span class="phase-count"><b>—</b><small>pendiente</small></span>
+            </button>
+          </div>
+
+          <div class="phase-detail">
+            <section class="phase-panel is-active" id="phasePrototype" data-phase-panel="prototype" role="tabpanel" aria-labelledby="phaseTabPrototype">
+              <div class="phase-panel-head">
+                <div>
+                  <span class="kicker">Fase Prototipo</span>
+                  <h2>Prototipo web y GP5 Studio</h2>
+                  <p>Los primeros experimentos del rig, desde el prototipo hasta V3.</p>
+                </div>
+                <span class="phase-meta">4 proyectos</span>
+              </div>
+              <div class="phase-items">
+                <a class="project-button" data-project="prototype" href="gp5_web_prototype/" target="_blank" rel="noopener">
+                  <span class="project-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.8 2.4 4.2 5.2 4.2 8.5S14.8 18.1 12 20.5M12 3.5C9.2 5.9 7.8 8.7 7.8 12s1.4 6.1 4.2 8.5"/></svg>
+                  </span>
+                  <span class="project-copy">
+                    <strong>GP5 Web Prototype</strong>
+                    <small>gp5_web_prototype</small>
+                  </span>
+                </a>
+
+                <a class="project-button" data-project="v1" href="gp5_studio_v1/" target="_blank" rel="noopener">
+                  <span class="project-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v5.2L4.7 18a2 2 0 0 0 1.7 3h11.2a2 2 0 0 0 1.7-3L14 8.2V3"/><path d="M7 15h10"/></svg>
+                  </span>
+                  <span class="project-copy">
+                    <strong>GP5 Studio V1</strong>
+                    <small>gp5_studio_v1</small>
+                  </span>
+                </a>
+
+                <a class="project-button" data-project="v2" href="gp5_studio_v2/" target="_blank" rel="noopener">
+                  <span class="project-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="m7.5 9 3 3-3 3M13 15h3.5"/></svg>
+                  </span>
+                  <span class="project-copy">
+                    <strong>GP5 Studio V2</strong>
+                    <small>gp5_studio_v2</small>
+                  </span>
+                </a>
+
+                <a class="project-button" data-project="v3" href="https://github.com/HnoSistems/GP-STUDIO/tree/main/gp5_studio_v3" target="_blank" rel="noopener" title="V3 necesita el servidor local de INICIAR_V3.bat">
+                  <span class="project-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.4" y="9.4" width="5.2" height="5.2" rx="1"/><path d="M9 2.4v3.6M12 2.4v3.6M15 2.4v3.6M9 18v3.6M12 18v3.6M15 18v3.6M2.4 9h3.6M2.4 12h3.6M2.4 15h3.6M18 9h3.6M18 12h3.6M18 15h3.6"/></svg>
+                  </span>
+                  <span class="project-copy">
+                    <strong>GP5 Studio V3</strong>
+                    <small>gp5_studio_v3 · código fuente / servidor local</small>
+                  </span>
+                </a>
+              </div>
+            </section>
+
+            <section class="phase-panel" id="phaseInitial" data-phase-panel="initial" role="tabpanel" aria-labelledby="phaseTabInitial" hidden>
+              <div class="phase-panel-head">
+                <div>
+                  <span class="kicker">Fase Inicial</span>
+                  <h2>GP Studio 1.8.0</h2>
+                  <p>La primera etapa de GP Studio como suite de rig.</p>
+                </div>
+                <span class="phase-meta">1 proyecto</span>
+              </div>
+              <div class="phase-items">
+                <a class="project-button" data-project="v180" href="gp_studio%201.8.0/" target="_blank" rel="noopener">
+                  <span class="project-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><rect x="14" y="14" width="6" height="6" rx="1.2"/></svg>
+                  </span>
+                  <span class="project-copy">
+                    <strong>GP Studio 1.8.0</strong>
+                    <small>gp_studio 1.8.0</small>
+                  </span>
+                </a>
+              </div>
+            </section>
+
+            <section class="phase-panel" id="phaseCurrent" data-phase-panel="current" role="tabpanel" aria-labelledby="phaseTabCurrent" hidden>
+              <div class="phase-panel-head">
+                <div>
+                  <span class="kicker">Versión Actualizada</span>
+                  <h2>Próxima versión</h2>
+                  <p>La versión más reciente se incorpora aquí cuando se publique.</p>
+                </div>
+                <span class="phase-meta">Pendiente</span>
+              </div>
+              <div class="phase-empty">
+                <span class="phase-empty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="m12 3 1.9 5.4L19 10l-5.1 1.6L12 17l-1.9-5.4L5 10l5.1-1.6L12 3Z"/><path d="m19 15 .7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z"/></svg>
+                </span>
+                <strong>Sin versión publicada todavía</strong>
+                <span>Este botón queda reservado para la versión actual y las que vengan después.</span>
+              </div>
+            </section>
           </div>
         </div>
 
@@ -135,10 +198,12 @@
       </section>
 
       <footer class="page-foot">
-        <span>Presentación local · 6 proyectos</span>
-        <span>Del prototipo web a GP Studio Actual</span>
+        <span>Presentación local · 3 fases</span>
+        <span>Del prototipo web a la versión actual</span>
       </footer>
     </main>
   </div>
+
+  <script src="presentation.js"></script>
 </body>
 </html>

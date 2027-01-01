@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GP-5 · prueba BLE-MIDI</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 28px 18px 48px;
+    font: 14px/1.5 "Segoe UI", system-ui, sans-serif; color: #e7eef7;
+    background: radial-gradient(950px 520px at 12% -8%, rgba(57,213,192,.13), transparent 60%), #080b0f;
+  }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 24px; }
+  .lead { margin: 0 0 20px; color: #8da0b7; }
+  .card { margin: 14px 0; padding: 16px 18px; border: 1px solid #22313f; border-radius: 14px; background: #0d141c; }
+  .card h2 { margin: 0 0 8px; font-size: 16px; color: #39d5c0; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+  button {
+    appearance: none; border: 1px solid #2c4154; border-radius: 10px; padding: 10px 14px;
+    background: #39d5c0; color: #06211f; font: 700 13px/1.2 inherit; cursor: pointer;
+  }
+  button.secondary { background: #0c1219; color: #e7eef7; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .status { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: #0a1118; color: #a9bbce; }
+  .status.ok { color: #66e3c9; border: 1px solid rgba(57,213,208,.3); }
+  .status.bad { color: #ff9c9c; border: 1px solid rgba(255,107,107,.3); }
+  .error { color: #ffb4b4; overflow-wrap: anywhere; }
+  .log {
+    margin: 10px 0 0; padding: 12px; min-height: 140px; max-height: 360px; overflow: auto;
+    border: 1px solid #1e2c38; border-radius: 10px; background: #060a0e;
+    color: #c7d7e8; font: 12px/1.55 Consolas, ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  code { color: #7be7d4; }
+  ol { margin: 8px 0 0 20px; padding: 0; color: #a9bbce; }
+  li { margin: 4px 0; }
+  .uuid { color: #98a0ac; font: 11px/1.5 Consolas, ui-monospace, monospace; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GP-5 · prueba BLE-MIDI</h1>
+  <p class="lead">Diagnóstico local con Web Bluetooth. No envía escrituras: solo sincroniza y pide el número de patch actual.</p>
+
+  <section class="card">
+    <h2>Antes de escanear</h2>
+    <ol>
+      <li>Enciende el GP-5 y manten pulsado el botón <strong>PARA</strong> hasta que el icono Bluetooth parpadee.</li>
+      <li>Cierra Valeton Suite y la app móvil.</li>
+      <li>Abre esta página en <strong>Chrome o Edge de escritorio</strong>, servida desde <code>http://127.0.0.1:8767/</code>.</li>
+      <li>Pulsa <strong>Buscar GP-5 (BLE-MIDI)</strong> y elige el dispositivo en el selector del navegador.</li>
+    </ol>
+    <p class="lead">El GP-5 debe aparecer como dispositivo BLE; el enlace de audio “GP-5 GABO GV Audio” de Windows no es este canal.</p>
+    <p class="lead"><strong>Importante:</strong> el adaptador Bluetooth del PC debe soportar Bluetooth LE (BLE 4.0 o superior). Un adaptador solo clásico puede emparejar audio, pero Chrome nunca verá el GP-5 ni otros dispositivos BLE.</p>
+  </section>
+
+  <section class="card">
+    <h2>Conexión</h2>
+    <div class="row">
+      <button id="scan" type="button">Buscar GP-5 (BLE-MIDI)</button>
+      <button id="scanAll" type="button" class="secondary">Buscar todos los BLE</button>
+      <button id="disconnect" type="button" class="secondary" disabled>Desconectar</button>
+    </div>
+    <div id="status" class="status">Sin conexión.</div>
+    <div class="uuid">Servicio: 03b80e5a-ede8-4b33-a751-6ce34ec4c700<br>Característica: 7772e5db-3868-4112-a1a9-f2669d106bf3</div>
+  </section>
+
+  <section class="card">
+    <h2>Prueba de lectura</h2>
+    <div class="row">
+      <button id="readPatch" type="button" disabled>Pedir número de patch</button>
+    </div>
+    <p class="lead">Al conectar se envía sincronización y una lectura del patch actual. Si el pedal responde, verás bytes RX abajo.</p>
+    <div id="log" class="log">Sin actividad.</div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  const SERVICE_UUID = '03b80e5a-ede8-4b33-a751-6ce34ec4c700';
+  const CHARACTERISTIC_UUID = '7772e5db-3868-4112-a1a9-f2669d106bf3';
+  const START_SYNC = '8080F0000E00010000000201020400F7';
+  const READ_PATCH = '8080F0000700010000000201020403F7';
+
+  const scanBtn = document.getElementById('scan');
+  const scanAllBtn = document.getElementById('scanAll');
+  const disconnectBtn = document.getElementById('disconnect');
+  const readPatchBtn = document.getElementById('readPatch');
+  const statusEl = document.getElementById('status');
+  const logEl = document.getElementById('log');
+
+  let device = null;
+  let characteristic = null;
+  let rxCount = 0;
+
+  function log(message) {
+    if (logEl.textContent === 'Sin actividad.') logEl.textContent = '';
+    const line = `[${new Date().toLocaleTimeString()}] ${message}`;
+    logEl.textContent += (logEl.textContent ? '\n' : '') + line;
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+  function setStatus(text, kind) {
+    statusEl.textContent = text;
+    statusEl.className = 'status' + (kind ? ' ' + kind : '');
+  }
+  function toHex(bytes) {
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, '0').toUpperCase()).join(' ');
+  }
+  function hexToBytes(hex) {
+    const clean = hex.replace(/[^0-9a-f]/gi, '');
+    const out = new Uint8Array(clean.length / 2);
+    for (let i = 0; i < out.length; i++) out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+    return out;
+  }
+  function setConnected(connected) {
+    disconnectBtn.disabled = !connected;
+    readPatchBtn.disabled = !connected;
+    scanBtn.disabled = connected;
+    scanAllBtn.disabled = connected;
+  }
+
+  async function send(hex) {
+    if (!characteristic) throw new Error('No hay característica BLE conectada.');
+    const bytes = hexToBytes(hex);
+    log('TX ' + toHex(bytes));
+    await characteristic.writeValueWithoutResponse(bytes);
+  }
+
+  async function readPatch() {
+    if (!characteristic) return;
+    try {
+      await send(READ_PATCH);
+      log('Lectura solicitada. Esperando notificación RX…');
+    } catch (err) {
+      log('Error al solicitar lectura: ' + err.message);
+    }
+  }
+
+  async function connect(acceptAll) {
+    if (!navigator.bluetooth) {
+      setStatus('Web Bluetooth no está disponible en este navegador. Usa Chrome o Edge de escritorio.', 'bad');
+      return;
+    }
+    try {
+      setStatus('Abriendo selector de dispositivos…');
+      const options = acceptAll
+        ? { acceptAllDevices: true, optionalServices: [SERVICE_UUID] }
+        : { filters: [{ services: [SERVICE_UUID] }] };
+      device = await navigator.bluetooth.requestDevice(options);
+      device.addEventListener('gattserverdisconnected', onDisconnected);
+      log('Dispositivo elegido: ' + (device.name || '(sin nombre)'));
+      setStatus('Conectando GATT…');
+
+      const server = await device.gatt.connect();
+      const service = await server.getPrimaryService(SERVICE_UUID);
+      characteristic = await service.getCharacteristic(CHARACTERISTIC_UUID);
+      characteristic.addEventListener('characteristicvaluechanged', onNotification);
+      await characteristic.startNotifications();
+      log('Servicio y característica BLE-MIDI listos. Notificaciones activas.');
+      setStatus('Conectado a ' + (device.name || 'GP-5') + '. Canal BLE-MIDI abierto.', 'ok');
+      setConnected(true);
+      rxCount = 0;
+
+      await send(START_SYNC);
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      await send(READ_PATCH);
+      log('Sincronización + lectura enviadas. Esperando RX…');
+    } catch (err) {
+      log('Error de conexión: ' + (err && err.message ? err.message : String(err)));
+      setConnected(false);
+      if (err && err.name === 'NotFoundError') {
+        setStatus('No se encontró el GP-5 o se canceló el selector. Comprueba el modo de emparejamiento BT y que la app móvil esté cerrada.', 'bad');
+      } else {
+        setStatus('No se pudo abrir el canal BLE-MIDI: ' + (err && err.message ? err.message : String(err)), 'bad');
+      }
+    }
+  }
+
+  function onDisconnected() {
+    characteristic = null;
+    setConnected(false);
+    setStatus('Desconectado. Si ya no aparece el GP-5, vuelve a activar el modo de emparejamiento y recarga.', 'bad');
+    log('GATT desconectado.');
+  }
+
+  function onNotification(event) {
+    const value = event.target.value;
+    const bytes = new Uint8Array(value.byteLength);
+    for (let i = 0; i < value.byteLength; i++) bytes[i] = value.getUint8(i);
+    rxCount++;
+    log('RX ' + rxCount + ' (' + bytes.length + ' bytes) ' + toHex(bytes));
+    if (rxCount === 1) setStatus('Canal BLE-MIDI activo: ya llegó la primera respuesta (RX ' + bytes.length + ' bytes).', 'ok');
+  }
+
+  scanBtn.addEventListener('click', () => connect(false));
+  scanAllBtn.addEventListener('click', () => connect(true));
+  readPatchBtn.addEventListener('click', readPatch);
+  disconnectBtn.addEventListener('click', () => {
+    if (device && device.gatt && device.gatt.connected) device.gatt.disconnect();
+  });
+})();
+</script>
+</body>
+</html>

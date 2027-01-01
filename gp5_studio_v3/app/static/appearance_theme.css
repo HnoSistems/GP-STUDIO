@@ -1,0 +1,56 @@
+/* Local addition (V3): background and text color customization.
+   Uses the modal styles already present in accent_theme.css. */
+body.custom-bg {
+  background-color: var(--custom-bg-color, var(--bg));
+  background-image: var(--custom-bg-image, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+html.custom-title-color h1,
+html.custom-title-color h2,
+html.custom-title-color h3,
+html.custom-title-color .brand-name,
+html.custom-title-color .page-head h1,
+html.custom-title-color .empty-hero h2 { color: var(--title-color) !important; }
+html.custom-subtitle-color .brand-sub,
+html.custom-subtitle-color .subtitle,
+html.custom-subtitle-color .section-desc,
+html.custom-subtitle-color .hint,
+html.custom-subtitle-color .epoch-note,
+html.custom-subtitle-color .field-help,
+html.custom-subtitle-color .page-head p,
+html.custom-subtitle-color .empty-hero p,
+html.custom-subtitle-color .meta { color: var(--subtitle-color) !important; }
+html.custom-field-color label:not(.btn):not(.accent-btn),
+html.custom-field-color input,
+html.custom-field-color select,
+html.custom-field-color textarea { color: var(--field-color) !important; }
+
+.accent-btn { display: inline-flex; align-items: center; justify-content: center; }
+.appearance-dialog { width: min(640px, 100%); }
+.appearance-section-title { margin: 14px 0 8px; font-size: 1rem; }
+.appearance-mode { max-width: 320px; margin-bottom: 10px; }
+.appearance-mode select {
+  width: 100%; font: inherit; font-size: 0.85rem; color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.55rem;
+}
+.appearance-colors {
+  display: grid; grid-template-columns: 1fr 1fr repeat(4, minmax(54px, .66fr));
+  gap: 8px; align-items: end; margin-top: 8px;
+}
+.appearance-role {
+  margin-top: 10px; padding: 10px; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--bg);
+}
+.appearance-check {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  color: var(--muted); font-size: 0.85rem; font-weight: 700; cursor: pointer;
+}
+.appearance-file-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.appearance-file-info { color: var(--muted); font-size: 0.78rem; overflow-wrap: anywhere; }
+.appearance-url { width: 100%; }
+@media (max-width: 600px) {
+  .appearance-colors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

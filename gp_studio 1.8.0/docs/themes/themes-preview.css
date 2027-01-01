@@ -1,0 +1,720 @@
+/* ============================================================
+   GP Studio 1.8.0 — Propuestas de temas visuales
+   Hno. Sistem
+
+   Estas reglas son SOLO para las capturas de propuestas en
+   docs/themes/. No se cargan todavía desde index.html.
+   Cada tema redefine el acento, el chasis, el LCD y los materiales
+   del rig manteniendo el layout de multiefecto.
+   ============================================================ */
+
+body[data-theme] {
+  --device-accent: var(--theme-accent);
+  --device-accent-soft: var(--theme-accent-soft);
+  --device-accent-glow: var(--theme-accent-glow);
+  background: var(--theme-bg);
+  background-attachment: fixed;
+}
+
+body[data-theme] .ambient {
+  opacity: var(--theme-ambient-opacity, 0.3);
+}
+
+body[data-theme] .unit {
+  border-color: var(--theme-unit-border);
+  background: var(--theme-unit-bg);
+  box-shadow: var(--theme-unit-shadow);
+}
+
+body[data-theme] .unit::before {
+  background: var(--theme-unit-line);
+}
+
+body[data-theme] .unit::after {
+  background: var(--theme-unit-sheen);
+}
+
+body[data-theme] .unit-name {
+  color: var(--theme-unit-name);
+}
+
+body[data-theme] .unit-sub {
+  color: var(--theme-unit-sub);
+}
+
+body[data-theme] .status-copy strong {
+  color: var(--theme-status-strong);
+}
+
+body[data-theme] .status-copy small {
+  color: var(--theme-status-small);
+}
+
+body[data-theme] .board {
+  border-color: var(--theme-board-border);
+  background: var(--theme-board);
+}
+
+body[data-theme] .chain {
+  border-color: var(--theme-chain-border);
+  background: var(--theme-chain);
+}
+
+body[data-theme] .panel {
+  border-color: var(--theme-panel-border);
+  background: var(--theme-panel);
+}
+
+body[data-theme] .pedal {
+  border-color: var(--theme-pedal-border);
+  background: var(--theme-pedal);
+}
+
+body[data-theme] .pedal-plate {
+  border-color: var(--theme-pedal-plate-border);
+  background: var(--theme-pedal-plate);
+}
+
+body[data-theme] .lcd {
+  border-color: var(--theme-lcd-border);
+  color: var(--theme-lcd-ink);
+  background: var(--theme-lcd-bg);
+  box-shadow: var(--theme-lcd-shadow);
+}
+
+body[data-theme] .lcd::after {
+  background: var(--theme-lcd-scanlines);
+}
+
+body[data-theme] .lcd-top {
+  color: var(--theme-lcd-top);
+}
+
+body[data-theme] .lcd-device {
+  color: var(--theme-lcd-strong);
+}
+
+body[data-theme] .lcd-kicker {
+  color: var(--theme-lcd-kicker);
+}
+
+body[data-theme] .lcd-patch,
+body[data-theme] .lcd-scene {
+  border-color: var(--theme-lcd-chip-border);
+  color: var(--theme-lcd-chip-color);
+  background: var(--theme-lcd-chip-bg);
+}
+
+body[data-theme] .lcd-name {
+  color: var(--theme-lcd-strong);
+  text-shadow: 0 0 18px var(--theme-lcd-wave-glow);
+}
+
+body[data-theme] .lcd-bottom {
+  color: var(--theme-lcd-muted);
+}
+
+body[data-theme] .lcd-selected-label {
+  color: var(--theme-lcd-label);
+}
+
+body[data-theme] .lcd-selected-sep {
+  color: var(--theme-lcd-sep);
+}
+
+body[data-theme] .lcd-selected-model {
+  color: var(--theme-lcd-model);
+}
+
+body[data-theme] .lcd-spec {
+  color: var(--theme-lcd-spec);
+}
+
+body[data-theme] .lcd-wave i {
+  background: linear-gradient(180deg, var(--theme-lcd-wave-a), var(--theme-lcd-wave-b));
+  box-shadow: 0 0 6px var(--theme-lcd-wave-glow);
+}
+
+/* ============================================================
+   01 · PLATEADO — acero cepillado, LCD azul frío
+   ============================================================ */
+
+body[data-theme="silver"] {
+  --theme-accent: #dfe8f2;
+  --theme-accent-soft: rgba(223, 232, 242, 0.14);
+  --theme-accent-glow: rgba(155, 208, 255, 0.42);
+  --theme-ambient-opacity: 0.3;
+  --theme-bg:
+    radial-gradient(1200px 650px at 50% -25%, rgba(197, 223, 255, 0.16), transparent 65%),
+    radial-gradient(900px 650px at 100% 35%, rgba(98, 131, 173, 0.12), transparent 64%),
+    linear-gradient(180deg, #0b131b 0%, #080d13 50%, #05080b 100%);
+  --theme-unit-bg:
+    radial-gradient(1100px 200px at 50% -80px, rgba(255, 255, 255, 0.72), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.085) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #f2f4f6 0%, #d5dae0 11%, #98a1aa 44%, #5a636d 82%, #c4cad1 100%);
+  --theme-unit-border: rgba(255, 255, 255, 0.52);
+  --theme-unit-shadow:
+    0 36px 90px rgba(0, 0, 0, 0.62),
+    0 4px 8px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.5);
+  --theme-unit-line: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+  --theme-unit-sheen: linear-gradient(115deg, rgba(255, 255, 255, 0.38), transparent 24% 78%, rgba(0, 0, 0, 0.16));
+  --theme-unit-name: #0f151b;
+  --theme-unit-sub: #46525f;
+  --theme-status-strong: #19222b;
+  --theme-status-small: #536170;
+  --theme-board-border: rgba(255, 255, 255, 0.11);
+  --theme-board: radial-gradient(700px 220px at 50% -40%, rgba(169, 210, 255, 0.10), transparent 72%), linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 21%), #091016;
+  --theme-chain-border: rgba(255, 255, 255, 0.075);
+  --theme-chain: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 18%), repeating-linear-gradient(90deg, transparent 0 37px, rgba(255, 255, 255, 0.022) 37px 38px), #0b1118;
+  --theme-panel-border: rgba(255, 255, 255, 0.10);
+  --theme-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 25%), linear-gradient(180deg, #19232c, #0d1419);
+  --theme-pedal-border: #3b4b5a;
+  --theme-pedal: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 17%), linear-gradient(180deg, #2b3742 0%, #18222c 48%, #0c1218 100%);
+  --theme-pedal-plate-border: rgba(255, 255, 255, 0.10);
+  --theme-pedal-plate: linear-gradient(180deg, #0e161d, #080d12);
+  --theme-lcd-border: #0a0d10;
+  --theme-lcd-shadow: inset 0 0 0 2px #171d24, inset 0 0 34px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.25), 0 7px 16px rgba(0, 0, 0, 0.35);
+  --theme-lcd-bg: radial-gradient(380px 150px at 25% -25%, rgba(160, 220, 255, 0.34), transparent 70%), linear-gradient(180deg, #0a2c46 0%, #072034 48%, #04121e 100%);
+  --theme-lcd-ink: #def5ff;
+  --theme-lcd-strong: #f2fbff;
+  --theme-lcd-top: #91d3f4;
+  --theme-lcd-kicker: #76bbdf;
+  --theme-lcd-muted: #86b9d4;
+  --theme-lcd-label: #5f9bbb;
+  --theme-lcd-sep: #4b7b98;
+  --theme-lcd-spec: #5f96b7;
+  --theme-lcd-model: #c7eafa;
+  --theme-lcd-chip-color: #b6e7ff;
+  --theme-lcd-chip-border: rgba(133, 207, 255, 0.22);
+  --theme-lcd-chip-bg: rgba(4, 24, 41, 0.42);
+  --theme-lcd-wave-a: #c4efff;
+  --theme-lcd-wave-b: #3a86ae;
+  --theme-lcd-wave-glow: rgba(110, 199, 255, 0.30);
+  --theme-lcd-scanlines: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 3px);
+}
+
+/* ============================================================
+   02 · BLANCO — perla de estudio, fondo claro y LCD claro
+   ============================================================ */
+
+body[data-theme="white"] {
+  color-scheme: light;
+  --theme-accent: #2f6fff;
+  --theme-accent-soft: rgba(47, 111, 255, 0.12);
+  --theme-accent-glow: rgba(47, 111, 255, 0.28);
+  --theme-ambient-opacity: 0.14;
+  --theme-bg:
+    radial-gradient(1200px 600px at 50% -20%, rgba(255, 255, 255, 0.98), transparent 68%),
+    radial-gradient(900px 620px at 100% 30%, rgba(141, 174, 220, 0.25), transparent 64%),
+    linear-gradient(180deg, #f9fbfd 0%, #e8edf3 52%, #d8e0e8 100%);
+  --theme-unit-bg:
+    radial-gradient(1000px 180px at 50% -70px, rgba(255, 255, 255, 0.98), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(60, 75, 95, 0.035) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #ffffff 0%, #f5f7fa 11%, #e7ebf0 44%, #d7dde5 82%, #f1f4f8 100%);
+  --theme-unit-border: rgba(255, 255, 255, 0.95);
+  --theme-unit-shadow:
+    0 34px 80px rgba(30, 50, 80, 0.22),
+    0 4px 8px rgba(30, 50, 80, 0.12),
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgba(40, 60, 90, 0.10);
+  --theme-unit-line: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.98), transparent);
+  --theme-unit-sheen: linear-gradient(115deg, rgba(255, 255, 255, 0.52), transparent 25% 75%, rgba(30, 50, 80, 0.06));
+  --theme-unit-name: #17212c;
+  --theme-unit-sub: #5d6c7e;
+  --theme-status-strong: #1b2633;
+  --theme-status-small: #6a788a;
+  --theme-board-border: rgba(255, 255, 255, 0.10);
+  --theme-board: radial-gradient(700px 220px at 50% -40%, rgba(168, 200, 242, 0.12), transparent 72%), linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 21%), #0a1118;
+  --theme-chain-border: rgba(255, 255, 255, 0.065);
+  --theme-chain: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 18%), repeating-linear-gradient(90deg, transparent 0 37px, rgba(255, 255, 255, 0.023) 37px 38px), #0b1219;
+  --theme-panel-border: rgba(255, 255, 255, 0.10);
+  --theme-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.055), transparent 25%), linear-gradient(180deg, #18222d, #0c131b);
+  --theme-pedal-border: #405160;
+  --theme-pedal: linear-gradient(180deg, rgba(255, 255, 255, 0.09), transparent 17%), linear-gradient(180deg, #2b3845 0%, #192430 48%, #0c131a 100%);
+  --theme-pedal-plate-border: rgba(255, 255, 255, 0.10);
+  --theme-pedal-plate: linear-gradient(180deg, #101820, #080e13);
+  --theme-lcd-border: #9caec1;
+  --theme-lcd-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.95), inset 0 0 30px rgba(90, 120, 160, 0.18), 0 1px 0 #ffffff, 0 7px 16px rgba(30, 50, 80, 0.18);
+  --theme-lcd-bg: radial-gradient(380px 150px at 25% -25%, rgba(150, 190, 255, 0.22), transparent 70%), linear-gradient(180deg, #ffffff 0%, #eef4fb 48%, #d9e5f2 100%);
+  --theme-lcd-ink: #18344f;
+  --theme-lcd-strong: #0f2234;
+  --theme-lcd-top: #4b7395;
+  --theme-lcd-kicker: #547b9b;
+  --theme-lcd-muted: #3f5d79;
+  --theme-lcd-label: #536f8b;
+  --theme-lcd-sep: #7a8fa4;
+  --theme-lcd-spec: #5a7591;
+  --theme-lcd-model: #1c3147;
+  --theme-lcd-chip-color: #153a5d;
+  --theme-lcd-chip-border: rgba(34, 86, 147, 0.20);
+  --theme-lcd-chip-bg: rgba(255, 255, 255, 0.45);
+  --theme-lcd-wave-a: #5a8fbe;
+  --theme-lcd-wave-b: #1e486e;
+  --theme-lcd-wave-glow: rgba(80, 140, 200, 0.25);
+  --theme-lcd-scanlines: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 3px);
+}
+
+html:has(body[data-theme="white"]) {
+  background: #edf1f6;
+}
+
+body[data-theme="white"] .topbar {
+  border-bottom-color: rgba(20, 35, 55, 0.12);
+}
+
+body[data-theme="white"] .brand-name {
+  color: #19222d;
+}
+
+body[data-theme="white"] .brand-sub {
+  color: #667486;
+}
+
+body[data-theme="white"] .brand-mark {
+  filter: drop-shadow(0 8px 14px rgba(30, 50, 80, 0.18));
+}
+
+body[data-theme="white"] .nav-btn {
+  color: #4e5b6d;
+}
+
+body[data-theme="white"] .nav-btn:hover {
+  color: #18222e;
+  background: rgba(16, 32, 54, 0.05);
+}
+
+body[data-theme="white"] .nav-btn.is-active {
+  color: #17212c;
+  border-color: rgba(20, 35, 55, 0.10);
+  background: #ffffff;
+  box-shadow: 0 2px 9px rgba(20, 40, 70, 0.07);
+}
+
+body[data-theme="white"] .device-switch {
+  border-color: rgba(20, 35, 55, 0.12);
+  background: rgba(255, 255, 255, 0.62);
+}
+
+body[data-theme="white"] .device-chip {
+  color: #4d5a6b;
+}
+
+body[data-theme="white"] .device-chip:hover {
+  color: #17212b;
+  background: rgba(10, 20, 35, 0.05);
+}
+
+body[data-theme="white"] .device-chip:disabled:hover {
+  color: #4d5a6b;
+  background: transparent;
+}
+
+body[data-theme="white"] .device-chip.is-active {
+  color: #15212e;
+  border-color: color-mix(in srgb, var(--device-accent) 55%, transparent);
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(35, 80, 170, 0.12);
+}
+
+body[data-theme="white"] .device-chip-copy small {
+  color: #6f7d8e;
+}
+
+body[data-theme="white"] .midi-pill {
+  color: #1c2735;
+  border-color: rgba(20, 35, 55, 0.14);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+body[data-theme="white"] .midi-pill:hover {
+  color: #0d1620;
+  border-color: rgba(20, 35, 55, 0.28);
+  background: #ffffff;
+}
+
+body[data-theme="white"] .midi-pill.is-ok {
+  border-color: rgba(11, 126, 78, 0.24);
+  background: rgba(20, 150, 90, 0.08);
+}
+
+body[data-theme="white"] .midi-pill .icon {
+  color: #58667a;
+}
+
+body[data-theme="white"] .midi-pill-copy small {
+  color: #6e7b8d;
+}
+
+body[data-theme="white"] .footer {
+  border-top-color: rgba(20, 35, 55, 0.12);
+  color: #59677a;
+}
+
+body[data-theme="white"] .footer-brand {
+  color: #17212c;
+}
+
+body[data-theme="white"] .footer-version {
+  border-color: rgba(20, 35, 55, 0.15);
+  color: #4f5d6f;
+}
+
+body[data-theme="white"] .footer-author strong {
+  color: #1f2c3a;
+}
+
+body[data-theme="white"] .footer-note {
+  color: #687588;
+}
+
+body[data-theme="white"] .footer-community {
+  border-top-color: rgba(20, 35, 55, 0.10);
+  color: #5d6b7d;
+}
+
+body[data-theme="white"] .footer-community a {
+  color: #46586c;
+}
+
+body[data-theme="white"] .footer-community a:hover {
+  color: var(--device-accent);
+}
+
+body[data-theme="white"] .footer-link {
+  border-color: rgba(20, 35, 55, 0.14);
+  color: #39485a;
+}
+
+body[data-theme="white"] .footer-link:hover {
+  color: #17212c;
+  border-color: rgba(20, 35, 55, 0.28);
+}
+
+body[data-theme="white"] .lcd-dsp {
+  border-color: rgba(24, 140, 86, 0.30);
+  color: #0f7a4b;
+  background: rgba(30, 160, 96, 0.08);
+}
+
+body[data-theme="white"] .lcd-dsp.is-medium {
+  border-color: rgba(196, 120, 20, 0.45);
+  color: #965a00;
+  background: rgba(255, 158, 48, 0.12);
+}
+
+body[data-theme="white"] .lcd-dsp.is-critical {
+  border-color: rgba(208, 62, 42, 0.50);
+  color: #a72c1f;
+  background: rgba(255, 80, 60, 0.12);
+  box-shadow: none;
+}
+
+body[data-theme="white"] .lcd-demo {
+  border-color: rgba(196, 120, 20, 0.40);
+  color: #965a00;
+  background: rgba(255, 158, 48, 0.12);
+}
+
+/* ============================================================
+   03 · AZUL — azul anodizado, LCD eléctrico
+   ============================================================ */
+
+body[data-theme="blue"] {
+  --theme-accent: #67b8ff;
+  --theme-accent-soft: rgba(103, 184, 255, 0.16);
+  --theme-accent-glow: rgba(80, 165, 255, 0.42);
+  --theme-ambient-opacity: 0.34;
+  --theme-bg:
+    radial-gradient(1200px 620px at 50% -25%, rgba(77, 155, 255, 0.22), transparent 65%),
+    radial-gradient(900px 650px at 100% 40%, rgba(53, 122, 220, 0.16), transparent 64%),
+    linear-gradient(180deg, #071426 0%, #05101c 50%, #030812 100%);
+  --theme-unit-bg:
+    radial-gradient(1000px 180px at 50% -70px, rgba(145, 210, 255, 0.20), transparent 70%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 5px),
+    linear-gradient(180deg, #173a62 0%, #0f2a48 11%, #081d34 44%, #04111f 82%, #0b2240 100%);
+  --theme-unit-border: rgba(105, 180, 255, 0.35);
+  --theme-unit-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.65),
+    0 0 34px rgba(45, 130, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.8);
+  --theme-unit-line: linear-gradient(90deg, transparent, rgba(161, 219, 255, 0.45), transparent);
+  --theme-unit-sheen: linear-gradient(115deg, rgba(255, 255, 255, 0.07), transparent 22% 78%, rgba(0, 0, 0, 0.2));
+  --theme-unit-name: #f1f9ff;
+  --theme-unit-sub: #9abfd9;
+  --theme-status-strong: #d9efff;
+  --theme-status-small: #86aac8;
+  --theme-board-border: rgba(109, 182, 255, 0.13);
+  --theme-board: radial-gradient(700px 220px at 50% -40%, rgba(80, 170, 255, 0.14), transparent 72%), linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 21%), #040d18;
+  --theme-chain-border: rgba(109, 182, 255, 0.09);
+  --theme-chain: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 18%), repeating-linear-gradient(90deg, transparent 0 37px, rgba(255, 255, 255, 0.022) 37px 38px), #061322;
+  --theme-panel-border: rgba(109, 182, 255, 0.13);
+  --theme-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 25%), linear-gradient(180deg, #0e2035, #06111e);
+  --theme-pedal-border: #2f5a86;
+  --theme-pedal: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 17%), linear-gradient(180deg, #17365a 0%, #0b2138 48%, #05111e 100%);
+  --theme-pedal-plate-border: rgba(109, 182, 255, 0.13);
+  --theme-pedal-plate: linear-gradient(180deg, #07121f, #040b13);
+  --theme-lcd-border: #061018;
+  --theme-lcd-shadow: inset 0 0 0 2px #0e1f2e, inset 0 0 36px rgba(0, 0, 0, 0.55), 0 0 28px rgba(55, 150, 255, 0.12), 0 7px 16px rgba(0, 0, 0, 0.38);
+  --theme-lcd-bg: radial-gradient(380px 150px at 25% -25%, rgba(120, 210, 255, 0.48), transparent 70%), linear-gradient(180deg, #0b3d62 0%, #062a44 48%, #03131f 100%);
+  --theme-lcd-ink: #e1f7ff;
+  --theme-lcd-strong: #f4fcff;
+  --theme-lcd-top: #a9e2ff;
+  --theme-lcd-kicker: #8fd1f7;
+  --theme-lcd-muted: #86c4e6;
+  --theme-lcd-label: #67a6ca;
+  --theme-lcd-sep: #4f87a8;
+  --theme-lcd-spec: #72afd3;
+  --theme-lcd-model: #cff2ff;
+  --theme-lcd-chip-color: #c9f0ff;
+  --theme-lcd-chip-border: rgba(143, 215, 255, 0.28);
+  --theme-lcd-chip-bg: rgba(3, 25, 43, 0.5);
+  --theme-lcd-wave-a: #c6f0ff;
+  --theme-lcd-wave-b: #2d79b0;
+  --theme-lcd-wave-glow: rgba(80, 190, 255, 0.35);
+  --theme-lcd-scanlines: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 3px);
+}
+
+/* ============================================================
+   04 · VERDE — verde militar / oliva, LCD fósforo
+   ============================================================ */
+
+body[data-theme="green"] {
+  --theme-accent: #8be5a8;
+  --theme-accent-soft: rgba(139, 229, 168, 0.15);
+  --theme-accent-glow: rgba(100, 220, 150, 0.38);
+  --theme-ambient-opacity: 0.32;
+  --theme-bg:
+    radial-gradient(1200px 620px at 50% -25%, rgba(101, 201, 133, 0.18), transparent 65%),
+    radial-gradient(900px 650px at 100% 40%, rgba(75, 145, 90, 0.14), transparent 64%),
+    linear-gradient(180deg, #0a150e 0%, #07110a 50%, #030805 100%);
+  --theme-unit-bg:
+    radial-gradient(1000px 180px at 50% -70px, rgba(199, 255, 212, 0.15), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #314a32 0%, #233621 11%, #152615 44%, #0a160b 82%, #1a2c18 100%);
+  --theme-unit-border: rgba(147, 208, 154, 0.34);
+  --theme-unit-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.65),
+    0 0 32px rgba(78, 184, 107, 0.10),
+    inset 0 1px 0 rgba(210, 255, 215, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.82);
+  --theme-unit-line: linear-gradient(90deg, transparent, rgba(191, 255, 202, 0.38), transparent);
+  --theme-unit-sheen: linear-gradient(115deg, rgba(255, 255, 255, 0.06), transparent 22% 78%, rgba(0, 0, 0, 0.2));
+  --theme-unit-name: #edf6e6;
+  --theme-unit-sub: #a4bda0;
+  --theme-status-strong: #dcebd3;
+  --theme-status-small: #8ca68a;
+  --theme-board-border: rgba(147, 208, 154, 0.12);
+  --theme-board: radial-gradient(700px 220px at 50% -40%, rgba(120, 210, 150, 0.11), transparent 72%), linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 21%), #061009;
+  --theme-chain-border: rgba(147, 208, 154, 0.08);
+  --theme-chain: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 18%), repeating-linear-gradient(90deg, transparent 0 37px, rgba(255, 255, 255, 0.02) 37px 38px), #07130b;
+  --theme-panel-border: rgba(147, 208, 154, 0.12);
+  --theme-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 25%), linear-gradient(180deg, #132416, #08130b);
+  --theme-pedal-border: #3c5a3b;
+  --theme-pedal: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 17%), linear-gradient(180deg, #263f26 0%, #132715 48%, #08130a 100%);
+  --theme-pedal-plate-border: rgba(147, 208, 154, 0.12);
+  --theme-pedal-plate: linear-gradient(180deg, #08120a, #040a05);
+  --theme-lcd-border: #061008;
+  --theme-lcd-shadow: inset 0 0 0 2px #122214, inset 0 0 36px rgba(0, 0, 0, 0.58), 0 0 26px rgba(80, 220, 130, 0.12), 0 7px 16px rgba(0, 0, 0, 0.36);
+  --theme-lcd-bg: radial-gradient(380px 150px at 25% -25%, rgba(120, 255, 160, 0.38), transparent 70%), linear-gradient(180deg, #0e3a1a 0%, #072812 48%, #031207 100%);
+  --theme-lcd-ink: #dfffdf;
+  --theme-lcd-strong: #f3fff2;
+  --theme-lcd-top: #aeeab6;
+  --theme-lcd-kicker: #93dc9e;
+  --theme-lcd-muted: #8dcd99;
+  --theme-lcd-label: #6fae7b;
+  --theme-lcd-sep: #4f8860;
+  --theme-lcd-spec: #76b886;
+  --theme-lcd-model: #d6f8d8;
+  --theme-lcd-chip-color: #d8ffd9;
+  --theme-lcd-chip-border: rgba(150, 230, 160, 0.26);
+  --theme-lcd-chip-bg: rgba(4, 28, 12, 0.48);
+  --theme-lcd-wave-a: #d8ffd9;
+  --theme-lcd-wave-b: #348b4b;
+  --theme-lcd-wave-glow: rgba(100, 230, 140, 0.30);
+  --theme-lcd-scanlines: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 3px);
+}
+
+/* ============================================================
+   05 · DORADO — negro lacado y oro, LCD ámbar
+   ============================================================ */
+
+body[data-theme="gold"] {
+  --theme-accent: #d6b25e;
+  --theme-accent-soft: rgba(214, 178, 94, 0.15);
+  --theme-accent-glow: rgba(214, 178, 94, 0.38);
+  --theme-ambient-opacity: 0.3;
+  --theme-bg:
+    radial-gradient(1200px 620px at 50% -25%, rgba(207, 166, 79, 0.16), transparent 65%),
+    radial-gradient(900px 650px at 100% 40%, rgba(138, 98, 35, 0.12), transparent 64%),
+    linear-gradient(180deg, #0d0b08 0%, #080604 50%, #030201 100%);
+  --theme-unit-bg:
+    radial-gradient(1000px 180px at 50% -70px, rgba(255, 224, 135, 0.14), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255, 216, 116, 0.04) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #2b2115 0%, #1b140b 11%, #0e0a05 44%, #050302 82%, #1b1308 100%);
+  --theme-unit-border: rgba(207, 165, 75, 0.48);
+  --theme-unit-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(212, 175, 55, 0.06),
+    0 0 36px rgba(197, 158, 68, 0.10),
+    inset 0 1px 0 rgba(255, 227, 150, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.9);
+  --theme-unit-line: linear-gradient(90deg, transparent, rgba(255, 224, 140, 0.55), transparent);
+  --theme-unit-sheen: linear-gradient(115deg, rgba(255, 224, 140, 0.10), transparent 22% 78%, rgba(0, 0, 0, 0.28));
+  --theme-unit-name: #f7edd6;
+  --theme-unit-sub: #b6a384;
+  --theme-status-strong: #f1e6cb;
+  --theme-status-small: #a89a7f;
+  --theme-board-border: rgba(214, 178, 94, 0.12);
+  --theme-board: radial-gradient(700px 220px at 50% -40%, rgba(214, 178, 94, 0.10), transparent 72%), linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 21%), #090703;
+  --theme-chain-border: rgba(214, 178, 94, 0.08);
+  --theme-chain: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 18%), repeating-linear-gradient(90deg, transparent 0 37px, rgba(255, 215, 120, 0.02) 37px 38px), #0a0704;
+  --theme-panel-border: rgba(214, 178, 94, 0.12);
+  --theme-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 25%), linear-gradient(180deg, #1b140a, #0b0804);
+  --theme-pedal-border: #53401f;
+  --theme-pedal: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 17%), linear-gradient(180deg, #2c2112 0%, #191208 48%, #080502 100%);
+  --theme-pedal-plate-border: rgba(214, 178, 94, 0.13);
+  --theme-pedal-plate: linear-gradient(180deg, #0a0703, #050301);
+  --theme-lcd-border: #0b0702;
+  --theme-lcd-shadow: inset 0 0 0 2px #2a1e0a, inset 0 0 36px rgba(0, 0, 0, 0.6), 0 0 28px rgba(214, 178, 94, 0.12), 0 7px 16px rgba(0, 0, 0, 0.4);
+  --theme-lcd-bg: radial-gradient(380px 150px at 25% -25%, rgba(255, 216, 130, 0.40), transparent 70%), linear-gradient(180deg, #3b2a0e 0%, #241707 48%, #0f0802 100%);
+  --theme-lcd-ink: #ffe9b8;
+  --theme-lcd-strong: #fff5da;
+  --theme-lcd-top: #e8c77a;
+  --theme-lcd-kicker: #d5b165;
+  --theme-lcd-muted: #c5a45e;
+  --theme-lcd-label: #a98844;
+  --theme-lcd-sep: #876a2d;
+  --theme-lcd-spec: #b18e4b;
+  --theme-lcd-model: #ffe7b3;
+  --theme-lcd-chip-color: #ffe9b8;
+  --theme-lcd-chip-border: rgba(222, 185, 100, 0.36);
+  --theme-lcd-chip-bg: rgba(30, 20, 5, 0.48);
+  --theme-lcd-wave-a: #ffe4a8;
+  --theme-lcd-wave-b: #a06d22;
+  --theme-lcd-wave-glow: rgba(230, 180, 70, 0.30);
+  --theme-lcd-scanlines: repeating-linear-gradient(180deg, rgba(255, 230, 170, 0.045) 0 1px, transparent 1px 3px);
+}
+
+/* ============================================================
+   06 · ROSADO — ciruela / neón rosa, LCD magenta
+   ============================================================ */
+
+body[data-theme="pink"] {
+  --theme-accent: #ff86bf;
+  --theme-accent-soft: rgba(255, 134, 191, 0.16);
+  --theme-accent-glow: rgba(255, 105, 180, 0.40);
+  --theme-ambient-opacity: 0.34;
+  --theme-bg:
+    radial-gradient(1200px 620px at 50% -25%, rgba(255, 104, 185, 0.19), transparent 65%),
+    radial-gradient(900px 650px at 100% 40%, rgba(155, 74, 167, 0.15), transparent 64%),
+    linear-gradient(180deg, #170a15 0%, #100610 50%, #070207 100%);
+  --theme-unit-bg:
+    radial-gradient(1000px 180px at 50% -70px, rgba(255, 177, 220, 0.16), transparent 70%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 5px),
+    linear-gradient(180deg, #44213a 0%, #321529 11%, #200d1b 44%, #0e0610 82%, #2a1222 100%);
+  --theme-unit-border: rgba(255, 145, 201, 0.35);
+  --theme-unit-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.66),
+    0 0 36px rgba(255, 86, 177, 0.12),
+    inset 0 1px 0 rgba(255, 205, 235, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.85);
+  --theme-unit-line: linear-gradient(90deg, transparent, rgba(255, 199, 233, 0.45), transparent);
+  --theme-unit-sheen: linear-gradient(115deg, rgba(255, 255, 255, 0.07), transparent 22% 78%, rgba(0, 0, 0, 0.22));
+  --theme-unit-name: #fff2fa;
+  --theme-unit-sub: #d2a5c0;
+  --theme-status-strong: #ffe6f4;
+  --theme-status-small: #bf95af;
+  --theme-board-border: rgba(255, 145, 201, 0.12);
+  --theme-board: radial-gradient(700px 220px at 50% -40%, rgba(255, 111, 189, 0.12), transparent 72%), linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 21%), #0e0610;
+  --theme-chain-border: rgba(255, 145, 201, 0.08);
+  --theme-chain: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 18%), repeating-linear-gradient(90deg, transparent 0 37px, rgba(255, 255, 255, 0.02) 37px 38px), #120713;
+  --theme-panel-border: rgba(255, 145, 201, 0.12);
+  --theme-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 25%), linear-gradient(180deg, #241321, #110811);
+  --theme-pedal-border: #5f3155;
+  --theme-pedal: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 17%), linear-gradient(180deg, #3a1e34 0%, #221021 48%, #0f0610 100%);
+  --theme-pedal-plate-border: rgba(255, 145, 201, 0.12);
+  --theme-pedal-plate: linear-gradient(180deg, #110811, #080308);
+  --theme-lcd-border: #120610;
+  --theme-lcd-shadow: inset 0 0 0 2px #2e1023, inset 0 0 36px rgba(0, 0, 0, 0.58), 0 0 28px rgba(255, 100, 190, 0.14), 0 7px 16px rgba(0, 0, 0, 0.4);
+  --theme-lcd-bg: radial-gradient(380px 150px at 25% -25%, rgba(255, 125, 195, 0.44), transparent 70%), linear-gradient(180deg, #4f1639 0%, #300d25 48%, #160510 100%);
+  --theme-lcd-ink: #ffe1f2;
+  --theme-lcd-strong: #fff4fb;
+  --theme-lcd-top: #ffb4da;
+  --theme-lcd-kicker: #f69dcc;
+  --theme-lcd-muted: #e293be;
+  --theme-lcd-label: #bd6d9b;
+  --theme-lcd-sep: #98557d;
+  --theme-lcd-spec: #d684b4;
+  --theme-lcd-model: #ffd6ec;
+  --theme-lcd-chip-color: #ffe1f3;
+  --theme-lcd-chip-border: rgba(255, 152, 208, 0.30);
+  --theme-lcd-chip-bg: rgba(44, 7, 30, 0.48);
+  --theme-lcd-wave-a: #ffc7e7;
+  --theme-lcd-wave-b: #ab3f80;
+  --theme-lcd-wave-glow: rgba(255, 120, 195, 0.30);
+  --theme-lcd-scanlines: repeating-linear-gradient(180deg, rgba(255, 220, 240, 0.04) 0 1px, transparent 1px 3px);
+}
+
+/* ============================================================
+   07 · NARANJA — naranja pintado, LCD ámbar
+   ============================================================ */
+
+body[data-theme="orange"] {
+  --theme-accent: #ff8a3a;
+  --theme-accent-soft: rgba(255, 138, 58, 0.15);
+  --theme-accent-glow: rgba(255, 115, 35, 0.42);
+  --theme-ambient-opacity: 0.32;
+  --theme-bg:
+    radial-gradient(1200px 620px at 50% -25%, rgba(255, 125, 35, 0.18), transparent 65%),
+    radial-gradient(900px 650px at 100% 40%, rgba(190, 80, 20, 0.13), transparent 64%),
+    linear-gradient(180deg, #120b07 0%, #0b0604 50%, #040201 100%);
+  --theme-unit-bg:
+    radial-gradient(1000px 180px at 50% -70px, rgba(255, 211, 159, 0.28), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #ffb45d 0%, #f58a35 11%, #b54d17 44%, #68280a 82%, #e26d21 100%);
+  --theme-unit-border: rgba(255, 218, 180, 0.45);
+  --theme-unit-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.66),
+    0 4px 8px rgba(0, 0, 0, 0.32),
+    0 0 36px rgba(255, 99, 28, 0.12),
+    inset 0 1px 0 rgba(255, 244, 225, 0.7),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.5);
+  --theme-unit-line: linear-gradient(90deg, transparent, rgba(255, 244, 223, 0.85), transparent);
+  --theme-unit-sheen: linear-gradient(115deg, rgba(255, 255, 255, 0.22), transparent 23% 78%, rgba(0, 0, 0, 0.18));
+  --theme-unit-name: #1f1208;
+  --theme-unit-sub: #4f2c18;
+  --theme-status-strong: #2d1a0d;
+  --theme-status-small: #5e3b25;
+  --theme-board-border: rgba(255, 138, 58, 0.12);
+  --theme-board: radial-gradient(700px 220px at 50% -40%, rgba(255, 131, 49, 0.12), transparent 72%), linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 21%), #0e0805;
+  --theme-chain-border: rgba(255, 138, 58, 0.08);
+  --theme-chain: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 18%), repeating-linear-gradient(90deg, transparent 0 37px, rgba(255, 255, 255, 0.02) 37px 38px), #120b07;
+  --theme-panel-border: rgba(255, 138, 58, 0.12);
+  --theme-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 25%), linear-gradient(180deg, #24160e, #110a06);
+  --theme-pedal-border: #614026;
+  --theme-pedal: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 17%), linear-gradient(180deg, #3b2618 0%, #23150d 48%, #0f0805 100%);
+  --theme-pedal-plate-border: rgba(255, 138, 58, 0.12);
+  --theme-pedal-plate: linear-gradient(180deg, #120b07, #080402);
+  --theme-lcd-border: #110902;
+  --theme-lcd-shadow: inset 0 0 0 2px #2f1c08, inset 0 0 36px rgba(0, 0, 0, 0.60), 0 0 28px rgba(255, 122, 35, 0.13), 0 7px 16px rgba(0, 0, 0, 0.4);
+  --theme-lcd-bg: radial-gradient(380px 150px at 25% -25%, rgba(255, 190, 90, 0.45), transparent 70%), linear-gradient(180deg, #3f260a 0%, #281706 48%, #120a03 100%);
+  --theme-lcd-ink: #ffe3b5;
+  --theme-lcd-strong: #fff3dd;
+  --theme-lcd-top: #ffbe7d;
+  --theme-lcd-kicker: #f7ac65;
+  --theme-lcd-muted: #e7a05d;
+  --theme-lcd-label: #bd7e42;
+  --theme-lcd-sep: #9b632d;
+  --theme-lcd-spec: #d39050;
+  --theme-lcd-model: #ffdfb0;
+  --theme-lcd-chip-color: #ffe5bb;
+  --theme-lcd-chip-border: rgba(255, 159, 92, 0.34);
+  --theme-lcd-chip-bg: rgba(40, 20, 4, 0.48);
+  --theme-lcd-wave-a: #ffe1b3;
+  --theme-lcd-wave-b: #b56a22;
+  --theme-lcd-wave-glow: rgba(255, 160, 70, 0.30);
+  --theme-lcd-scanlines: repeating-linear-gradient(180deg, rgba(255, 235, 205, 0.04) 0 1px, transparent 1px 3px);
+}

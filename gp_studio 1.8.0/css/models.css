@@ -1,0 +1,555 @@
+/* ============================================================
+   GP STUDIO 1.8.0 — Formas de la unidad
+   Default · Rack · Pedalera de piso · Sistema modular
+
+   Solo cambian la disposición, el chasis y los materiales.
+   Los controles siguen siendo los mismos elementos reales.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   RACK
+   ------------------------------------------------------------ */
+
+.rack-console-brand {
+  display: none;
+}
+
+body[data-model="rack"] .unit-brand:not(.rack-console-brand) {
+  display: none;
+}
+
+body[data-model="rack"] .rack-console-brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.rack-console-logo {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}
+
+.rack-console-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+body[data-model="rack"] .unit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1.02fr) minmax(0, 0.78fr);
+  grid-template-areas:
+    "brand controls controls"
+    "screen active scenes"
+    "screen params scenes"
+    "chain chain chain";
+  column-gap: 10px;
+  row-gap: 0;
+  align-items: stretch;
+  margin-inline: clamp(0px, 2.35vw, 34px);
+  padding: 18px 18px 16px;
+  border-radius: 8px;
+}
+
+body[data-model="rack"] .unit::before,
+body[data-model="rack"] .unit::after {
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  width: 34px;
+  height: auto;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  content: "";
+  opacity: 1;
+  background:
+    radial-gradient(circle 5px at 50% 13%, #080a0d 0 3px, rgba(255, 255, 255, 0.17) 4px, transparent 5px),
+    radial-gradient(circle 5px at 50% 87%, #080a0d 0 3px, rgba(255, 255, 255, 0.17) 4px, transparent 5px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.13), transparent 38%, rgba(0, 0, 0, 0.4)),
+    linear-gradient(180deg, #333a43 0%, #14181e 38%, #080a0d 72%, #20252c 100%);
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+}
+
+body[data-model="rack"] .unit::before { left: -34px; right: auto; }
+body[data-model="rack"] .unit::after { left: auto; right: -34px; }
+
+body[data-model="rack"] .unit-top,
+body[data-model="rack"] .deck {
+  display: contents;
+}
+
+body[data-model="rack"] .unit-id {
+  grid-area: brand;
+  align-self: center;
+  min-width: 0;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+body[data-model="rack"] .unit-controls {
+  grid-area: controls;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  min-width: 0;
+  margin-bottom: 8px;
+}
+
+body[data-model="rack"] .unit-name {
+  letter-spacing: 0.22em;
+}
+
+body[data-model="rack"] .lcd {
+  grid-area: screen;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: clamp(14px, 1.4vw, 24px);
+  min-width: 0;
+  min-height: 0;
+  padding: 16px 18px 14px;
+}
+
+body[data-model="rack"] .lcd.has-lcd-art {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+body[data-model="rack"] .lcd-top {
+  grid-column: 1 / -1;
+}
+
+body[data-model="rack"] .lcd-art {
+  display: none;
+  grid-column: 1;
+  grid-row: 2;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+body[data-model="rack"] .lcd.has-lcd-art .lcd-art {
+  display: flex;
+}
+
+body[data-model="rack"] .lcd-art img {
+  display: block;
+  width: clamp(82px, 7.4vw, 118px);
+  height: clamp(82px, 7.4vw, 118px);
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
+}
+
+body[data-model="rack"] .lcd-name {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: center;
+  font-size: clamp(32px, 3.6vw, 50px);
+}
+
+body[data-model="rack"] .lcd.has-lcd-art .lcd-name {
+  grid-column: 2;
+}
+
+body[data-model="rack"] .lcd-device,
+body[data-model="rack"] .scenes-panel .eyebrow {
+  white-space: nowrap;
+}
+
+body[data-model="rack"] .lcd-bottom {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin-top: 0;
+}
+
+body[data-model="rack"] .selected-panel {
+  grid-area: active;
+  min-width: 0;
+  padding: 8px 10px 7px;
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+}
+
+body[data-model="rack"] .selected-panel .panel-head {
+  margin-bottom: 4px;
+}
+
+body[data-model="rack"] .selected-panel .selected-main {
+  min-height: 56px;
+  gap: 8px;
+}
+
+body[data-model="rack"] .selected-panel .selected-art {
+  width: 54px;
+  height: 54px;
+  padding: 4px;
+  border-radius: 9px;
+}
+
+body[data-model="rack"] .selected-panel .selected-type {
+  font-size: 8px;
+}
+
+body[data-model="rack"] .selected-panel .selected-model {
+  font-size: 13px;
+}
+
+body[data-model="rack"] .selected-panel .model-select {
+  margin-top: 3px;
+  padding: 4px 6px;
+  font-size: 9px;
+}
+
+body[data-model="rack"] .selected-panel .selected-move {
+  margin-top: 4px;
+}
+
+body[data-model="rack"] .selected-panel .selected-move .chrome-btn.small {
+  width: 24px;
+  height: 24px;
+}
+
+body[data-model="rack"] .params-panel {
+  grid-area: params;
+  min-width: 0;
+  padding: 8px 10px 9px;
+  border-radius: 0 0 16px 16px;
+}
+
+body[data-model="rack"] .params-panel .panel-head {
+  margin-bottom: 4px;
+}
+
+body[data-model="rack"] .params-panel .knob-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
+  gap: 4px 8px;
+  min-height: 0;
+}
+
+body[data-model="rack"] .scenes-panel {
+  grid-area: scenes;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px;
+}
+
+body[data-model="rack"] .scenes-panel .footswitches.scene-grid {
+  flex: 1;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+body[data-model="rack"] .scenes-panel .scene-cell {
+  display: flex;
+  height: 100%;
+}
+
+body[data-model="rack"] .scenes-panel .scene-tile {
+  flex: 1;
+  height: 100%;
+}
+
+body[data-model="rack"] .board {
+  grid-area: chain;
+  min-width: 0;
+  margin-top: 10px;
+}
+
+body[data-model="rack"] .chain {
+  min-height: 0;
+  padding: 10px 4px 8px;
+}
+
+body[data-model="rack"] .pedal {
+  flex-basis: clamp(66px, 5.4vw, 82px);
+  min-height: 104px;
+}
+
+body[data-model="rack"] .pedal-select {
+  min-height: 102px;
+  padding: 14px 4px 4px;
+}
+
+body[data-model="rack"] .pedal-art {
+  height: 54px;
+}
+
+body[data-model="rack"] .pedal-plate {
+  padding: 4px 3px;
+}
+
+body[data-model="rack"] .pedal-type {
+  font-size: 8px;
+}
+
+body[data-model="rack"] .pedal-model {
+  font-size: 7px;
+}
+
+body[data-model="rack"] .deck-empty {
+  position: relative;
+  inset: auto;
+  grid-column: 2 / 4;
+  grid-row: 2 / 4;
+  min-width: 0;
+  min-height: 0;
+  padding: 24px;
+}
+
+body[data-model="rack"] .deck-empty:not([hidden]) ~ .panel {
+  display: none;
+}
+
+/* ------------------------------------------------------------
+   PEDALERA DE PISO
+   ------------------------------------------------------------ */
+
+body[data-model="floor"] .unit {
+  padding-bottom: 25px;
+  border-radius: 18px;
+}
+
+body[data-model="floor"] .unit::after {
+  position: absolute;
+  inset: auto 18px -12px 18px;
+  height: 14px;
+  border-radius: 0 0 16px 16px;
+  content: "";
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.6));
+  box-shadow: 0 11px 25px rgba(0, 0, 0, 0.48);
+}
+
+body[data-model="floor"] .board {
+  margin-top: 10px;
+}
+
+body[data-model="floor"] .chain {
+  min-height: 0;
+  padding: 10px 5px 8px;
+}
+
+body[data-model="floor"] .pedal {
+  flex-basis: clamp(62px, 5.5vw, 82px);
+  min-height: 106px;
+}
+
+body[data-model="floor"] .pedal-select {
+  min-height: 104px;
+  padding: 14px 4px 4px;
+}
+
+body[data-model="floor"] .pedal-art {
+  height: 56px;
+}
+
+body[data-model="floor"] .pedal-plate {
+  padding: 4px 3px;
+}
+
+body[data-model="floor"] .pedal-type {
+  font-size: 8px;
+}
+
+body[data-model="floor"] .pedal-model {
+  font-size: 7px;
+}
+
+body[data-model="floor"] .deck {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+}
+
+body[data-model="floor"] .scenes-panel {
+  grid-column: 1 / -1;
+}
+
+body[data-model="floor"] .scenes-panel .scene-grid {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+}
+
+body[data-model="floor"] .scene-tile {
+  min-height: 134px;
+  gap: 5px;
+  padding: 12px 5px 10px;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.11);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 62%, rgba(255, 255, 255, 0.10), transparent 28%),
+    linear-gradient(180deg, #222831 0%, #11151b 54%, #090b0f 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 10px 16px rgba(0, 0, 0, 0.28);
+}
+
+body[data-model="floor"] .scene-tile::after {
+  display: block;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border: 1px solid #4a515c;
+  border-radius: 50%;
+  content: "";
+  background:
+    radial-gradient(circle at 38% 27%, #707881 0%, #454c56 25%, #222831 56%, #0a0c10 87%);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -8px 12px rgba(0, 0, 0, 0.55),
+    0 8px 12px rgba(0, 0, 0, 0.4);
+}
+
+body[data-model="floor"] .scene-tile.is-empty {
+  border-style: solid;
+  color: #c4bdb0;
+}
+
+body[data-model="floor"] .scene-number {
+  font-size: 25px;
+}
+
+body[data-model="floor"] .scene-visual {
+  min-height: 8px;
+}
+
+body[data-model="floor"] .scene-tile.is-current {
+  border-color: color-mix(in srgb, var(--device-accent) 72%, #3c4047);
+  box-shadow:
+    0 0 24px var(--device-accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 10px 16px rgba(0, 0, 0, 0.28);
+}
+
+/* ------------------------------------------------------------
+   SISTEMA MODULAR
+   ------------------------------------------------------------ */
+
+body[data-model="modular"] .unit {
+  display: flex;
+  flex-direction: column;
+}
+
+body[data-model="modular"] .unit-top {
+  order: 1;
+  margin-bottom: 8px;
+}
+
+body[data-model="modular"] .deck {
+  order: 2;
+  margin-top: 0;
+}
+
+body[data-model="modular"] .board {
+  order: 3;
+  margin-top: 12px;
+}
+
+body[data-model="modular"] .chain-wrap {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+body[data-model="modular"] .chain-jack {
+  display: none;
+}
+
+body[data-model="modular"] .chain {
+  min-height: 0;
+  padding: 12px 8px 8px;
+  overflow: visible;
+  flex-wrap: wrap;
+  counter-reset: modular-slot;
+}
+
+body[data-model="modular"] .pedal {
+  flex: 1 0 calc((100% - 40px) / 6);
+  max-width: none;
+  counter-increment: modular-slot;
+}
+
+body[data-model="modular"] .pedal::before {
+  position: absolute;
+  z-index: 2;
+  top: 7px;
+  right: 8px;
+  color: rgba(255, 255, 255, 0.44);
+  content: counter(modular-slot, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+body[data-model="modular"] .pedal-led {
+  top: 7px;
+  left: 8px;
+}
+
+/* ------------------------------------------------------------
+   AJUSTES RESPONSIVOS
+   ------------------------------------------------------------ */
+
+@media (max-width: 1120px) {
+  body[data-model="rack"] .unit {
+    margin-inline: 26px;
+  }
+
+  body[data-model="rack"] .lcd-kicker,
+  body[data-model="rack"] .scenes-panel .panel-hint {
+    display: none;
+  }
+
+  body[data-model="floor"] .deck {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  body[data-model="floor"] .scenes-panel .scene-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  body[data-model="modular"] .pedal {
+    flex-basis: calc((100% - 16px) / 3);
+  }
+}
+
+@media (max-width: 980px) {
+  body[data-model="rack"] .params-panel .panel-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-model="rack"] .unit {
+    margin-inline: 0;
+  }
+
+  body[data-model="rack"] .unit::before,
+  body[data-model="rack"] .unit::after {
+    display: none;
+  }
+
+  body[data-model="floor"] .deck {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body[data-model="floor"] .scenes-panel {
+    grid-column: auto;
+  }
+
+  body[data-model="floor"] .scenes-panel .scene-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-model="modular"] .pedal {
+    flex-basis: calc((100% - 8px) / 2);
+  }
+}

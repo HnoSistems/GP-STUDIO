@@ -1,41 +1,47 @@
-# Presentación de proyectos
+# GP Studio · Presentación
 
-Index de presentación de los proyectos GP Studio / GP-5 Studio.
+Presentación de los proyectos GP Studio y GP-5 Studio. El index está publicado con GitHub Pages:
 
-## Contenido
+https://hnosistems.github.io/GP-STUDIO/
 
-- `index.html`: portada con los 6 botones de proyectos.
-- `styles.css`: estilos del index.
-- `favicon.svg`: marca de GP Studio.
-- `preview.png`: captura de la portada.
+## Fases
 
-## Orden
+El index agrupa los proyectos en tres fases:
 
-Los botones van del proyecto más antiguo al más reciente:
+1. **Fase Prototipo**
+   - GP5 Web Prototype
+   - GP5 Studio V1
+   - GP5 Studio V2
+   - GP5 Studio V3
+2. **Fase Inicial**
+   - GP Studio 1.8.0
+3. **Versión Actualizada**
+   - Reservada para la versión más reciente cuando se publique.
 
-1. GP5 Web Prototype — `gp5_web_prototype`
-2. GP5 Studio V1 — `gp5_studio_v1`
-3. GP5 Studio V2 — `gp5_studio_v2`
-4. GP5 Studio V3 — `gp5_studio_v3`
-5. GP Studio 1.8.0 — `gp_studio 1.8.0`
-6. GP Studio 2.4.5 — `gp_studio` (versión actual)
+V3 requiere el servidor local de `INICIAR_V3.bat`; el botón abre su código fuente en GitHub.
 
-## Abrir
+## Crecimiento
 
-Doble clic en `index.html`.
+- La **Fase 03 / Versión Actualizada** se completa cuando se publique la versión actual.
+- Cuando aparezca una versión más nueva, la que estaba en Fase 03 pasa a **Fase Inicial** y la nueva ocupa la Fase 03.
+- Si la Fase Inicial crece demasiado, se define una **cuarta fase**.
 
-Los botones de V1, V2, prototipo, 1.8.0 y 2.4.5 abren el `index.html` correspondiente en otra pestaña.
+## Apertura
 
-V3 se abre desde `http://127.0.0.1:8756/`; si el servidor no está encendido, ejecutar antes:
+Doble clic en `index.html` para abrir la presentación local.
 
-```text
-gp5_studio_v3\INICIAR_V3.bat
+Para publicar los cambios:
+
+```powershell
+git add .
+git commit -m "Actualizar presentación"
+git push
 ```
 
-Los enlaces apuntan a:
+Los botones usan rutas relativas, por lo que funcionan tanto en local como en GitHub Pages.
 
-```text
-C:\Users\SamHouse\Downloads\OTROS SOFTWARE
-```
+## Estructura
 
-por lo que están pensados para esta máquina. Si se mueve la carpeta `presentacion` o los proyectos, hay que ajustar los `href` de `index.html`.
+- `index.html`, `styles.css`, `presentation.js`: presentación.
+- `favicon.svg`, `preview.png`: recursos.
+- `gp5_web_prototype/`, `gp5_studio_v1/`, `gp5_studio_v2/`, `gp5_studio_v3/`, `gp_studio 1.8.0/`: proyectos publicados.

@@ -1,0 +1,5 @@
+{
+  "buildCommand": "echo 'editor retired: serving notice page'",
+  "outputDirectory": "retired",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

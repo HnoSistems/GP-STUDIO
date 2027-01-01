@@ -1,0 +1,63 @@
+/* Local addition (V3): accent color picker for the GP-5 Studio working copy.
+   Builds on the upstream light/dark theme without changing its tokens. */
+[hidden] { display: none !important; }
+.accent-toggle { display: inline-flex; align-items: center; gap: 0.45rem; }
+.accent-toggle .accent-dot {
+  width: 0.65rem; height: 0.65rem; border-radius: 50%;
+  background: var(--accent); border: 1px solid rgba(255, 255, 255, .45);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* Filled-accent controls whose upstream rules hard-code white text. */
+.brand-logo,
+.scan-btn.primary,
+.modal-btn.primary,
+.variant-switch a.active,
+.build-strip .bs-go,
+.badge.warn,
+.device-badge { color: var(--accent-text); }
+
+.accent-modal {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+  padding: 18px; background: rgba(0, 0, 0, .58); backdrop-filter: blur(3px);
+}
+.accent-dialog {
+  width: min(540px, 100%); max-height: calc(100vh - 36px); overflow: auto;
+  background: var(--card-bg); color: var(--text); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+}
+.accent-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.accent-head h2 { margin: 0; font-size: 1.15rem; }
+.accent-close {
+  border: 1px solid var(--border); background: var(--card-bg); color: var(--text);
+  border-radius: 8px; width: 2rem; height: 2rem; cursor: pointer; font-size: 1.1rem;
+}
+.accent-hint { margin: 0; color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+.accent-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.accent-cmyk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.accent-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+.accent-field input {
+  width: 100%; box-sizing: border-box; font: inherit; font-size: 0.85rem;
+  color: var(--text); background: var(--bg); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.45rem 0.55rem;
+}
+.accent-field input[type="color"] { height: 38px; padding: 0; cursor: pointer; }
+.accent-preview { margin-top: 12px; }
+.accent-swatch {
+  display: block; height: 40px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--accent); margin-top: 4px;
+}
+.accent-error { color: var(--fail); font-size: 0.78rem; margin: 10px 0 0; }
+.accent-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.accent-btn {
+  font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+  border: 1px solid var(--border); background: var(--card-bg); color: var(--text);
+  border-radius: 8px; padding: 0.45rem 0.9rem;
+}
+.accent-btn:hover { border-color: var(--accent); }
+.accent-btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.accent-btn.primary:hover { filter: brightness(1.07); }
+@media (max-width: 540px) {
+  .accent-row { grid-template-columns: 1fr; }
+  .accent-cmyk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

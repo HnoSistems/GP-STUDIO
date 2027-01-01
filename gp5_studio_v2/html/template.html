@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="GP-5 Studio V2 · Laboratorio y Editor con escenas">GP-5 Studio V2 · Laboratorio y Editor con escenas</title>
+<style>
+/*__STYLES__*/
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">V2</div>
+    <div>
+      <h1>GP-5 Studio <span class="version-tag">V2</span></h1>
+      <p data-i18n="Laboratorio · Editor con escenas · Web MIDI · no oficial">Laboratorio · Editor con escenas · Web MIDI · no oficial</p>
+    </div>
+  </div>
+  <div class="topbar-tools">
+    <button id="colorBtn" class="btn tiny color-btn" type="button" title="Color" aria-label="Color" data-i18n-title="Color" data-i18n-aria-label="Color">
+      <span id="colorBtnDot" class="color-btn-dot" aria-hidden="true"></span>
+      <span data-i18n="Color">Color</span>
+    </button>
+    <button id="bgBtn" class="btn tiny" type="button" title="Fondo" aria-label="Fondo" data-i18n-title="Fondo" data-i18n-aria-label="Fondo" data-i18n="Fondo">Fondo</button>
+    <div class="help-wrap">
+      <button id="helpBtn" class="help-btn" type="button" aria-haspopup="menu" aria-controls="helpMenu" aria-expanded="false" title="Ayuda" aria-label="Ayuda" data-i18n-title="Ayuda" data-i18n-aria-label="Ayuda" data-i18n="Ayuda">Ayuda</button>
+      <div id="helpMenu" class="help-menu" role="menu" hidden>
+        <a id="helpDownload" class="help-menu-item" role="menuitem" href="pdf/GP5-STUDIO_V2_Manual_HNO_SISTEMS.pdf" download="GP5-STUDIO_V2_Manual_HNO_SISTEMS.pdf" data-i18n="Descargar PDF">Descargar PDF</a>
+        <button id="helpOpen" class="help-menu-item" type="button" role="menuitem" data-i18n="Ver manual">Ver manual</button>
+      </div>
+    </div>
+    <select id="langSelect" class="lang-select" aria-label="Idioma" title="Idioma" data-i18n-aria-label="Idioma" data-i18n-title="Idioma"></select>
+    <div id="connBadge" class="badge off" data-i18n="Sin conexión">Sin conexión</div>
+  </div>
+</header>
+
+<div class="warn">
+  <div data-i18n="Prototipo experimental V2, sin afiliación con Valeton/Hotone. El Constructor SysEx y el envío de trama cruda pueden enviar cualquier comando, incluidas escrituras; la selección SysEx 11 43 es experimental y puede congelar el GP-5. Usa tu respaldo de Valeton Suite, evita ráfagas de cambios y, si se congela, desconecta el USB y reinicia el pedal.">Prototipo experimental V2, sin afiliación con Valeton/Hotone. El Constructor SysEx y el envío de trama cruda pueden enviar cualquier comando, incluidas escrituras; la selección SysEx 11 43 es experimental y puede congelar el GP-5. Usa tu respaldo de Valeton Suite, evita ráfagas de cambios y, si se congela, desconecta el USB y reinicia el pedal.</div>
+</div>
+
+<div class="content-wrap">
+  <section class="card shared-bar">
+    <div class="card-head"><span class="step">1</span><h2 data-i18n="Conexión y selección">Conexión y selección</h2></div>
+    <div class="shared-grid">
+      <div>
+        <div class="row">
+          <button id="btnConnect" class="btn primary" type="button" data-i18n="Conectar GP-5">Conectar GP-5</button>
+          <button id="btnDisconnect" class="btn ghost" type="button" data-i18n="Desconectar" disabled>Desconectar</button>
+        </div>
+        <div id="connInfo" class="meta" data-i18n="Chrome/Edge de escritorio · Web MIDI con SysEx">Chrome/Edge de escritorio · Web MIDI con SysEx</div>
+      </div>
+      <div>
+        <div class="row select-row">
+          <label><span data-i18n="Método de selección">Método de selección</span>
+            <select id="selMethod" disabled>
+              <option value="cc" data-i18n="Control Change CC#0 · canal MIDI">Control Change CC#0 · canal MIDI</option>
+              <option value="pc" data-i18n="Program Change · canal MIDI">Program Change · canal MIDI</option>
+              <option value="sysex" data-i18n="SysEx 11 43 · estilo app">SysEx 11 43 · estilo app</option>
+            </select>
+          </label>
+          <label><span data-i18n="Canal MIDI">Canal MIDI</span>
+            <select id="selChannel" disabled></select>
+          </label>
+        </div>
+        <div id="sysexRisk" class="risk" hidden>
+          <label>
+            <input type="checkbox" id="chkRisk">
+            <span data-i18n="Entiendo que este método (el mismo que usa la app) puede congelar el GP-5 y que habría que reiniciarlo.">Entiendo que este método (el mismo que usa la app) puede congelar el GP-5 y que habría que reiniciarlo.</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <p class="hint" data-i18n="Cierra Valeton Suite y la app del móvil antes de conectar. CC#0 es el método recomendado; Program Change no lo usa el GP-5; SysEx 11 43 es experimental y puede congelar el pedal.">Cierra Valeton Suite y la app del móvil antes de conectar. CC#0 es el método recomendado; Program Change no lo usa el GP-5; SysEx 11 43 es experimental y puede congelar el pedal.</p>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Módulos de GP-5 Studio" data-i18n-aria-label="Módulos de GP-5 Studio">
+    <button class="tab active" type="button" role="tab" data-tab="lab" aria-selected="true" data-i18n="Laboratorio">Laboratorio</button>
+    <button class="tab" type="button" role="tab" data-tab="editor" aria-selected="false" data-i18n="Editor y Escenas">Editor y Escenas</button>
+  </nav>
+
+  <section id="tab-lab" class="tab-panel" role="tabpanel">
+    <div class="layout">
+      <div class="col">
+        <section class="card">
+          <div class="card-head"><span class="step">2</span><h2 data-i18n="Presets">Presets</h2></div>
+          <div class="row">
+            <button id="btnReadNames" class="btn" type="button" disabled data-i18n="Leer nombres del GP-5">Leer nombres del GP-5</button>
+            <span id="namesMeta" class="meta"></span>
+          </div>
+          <input id="presetSearch" type="search" placeholder="Filtrar por número o nombre…" data-i18n-placeholder="Filtrar por número o nombre…" autocomplete="off" disabled>
+          <div id="presetList" class="preset-list" aria-live="polite">
+            <div class="empty" data-i18n="Pulsa «Leer nombres del GP-5».">Pulsa «Leer nombres del GP-5».</div>
+          </div>
+          <p class="hint" data-i18n="La selección usa el método configurado arriba. No se escanean presets automáticamente.">La selección usa el método configurado arriba. No se escanean presets automáticamente.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="step">3</span><h2 data-i18n="Módulos del preset activo">Módulos del preset activo</h2></div>
+          <p class="hint" data-i18n="Envía ON/OFF en vivo. El estado no se lee automáticamente aquí.">Envía ON/OFF en vivo. El estado no se lee automáticamente aquí.</p>
+          <div id="modules" class="modules"></div>
+          <p id="moduleStatus" class="meta"></p>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card">
+          <div class="card-head"><span class="step">4</span><h2 data-i18n="Preset activo">Preset activo</h2></div>
+          <div class="row">
+            <button id="btnReadPatch" class="btn" type="button" disabled data-i18n="Leer estado actual">Leer estado actual</button>
+            <span id="patchMeta" class="meta"></span>
+          </div>
+          <div id="patchSummary" class="patch-summary">
+            <div class="empty" data-i18n="Pulsa «Leer estado actual».">Pulsa «Leer estado actual».</div>
+          </div>
+          <details class="details">
+            <summary data-i18n="Ver cuerpo crudo (hex)">Ver cuerpo crudo (hex)</summary>
+            <pre id="patchHex"></pre>
+          </details>
+          <p class="hint" data-i18n="Lee el patch activo y detecta su número. El cuerpo no escribe nada en el pedal.">Lee el patch activo y detecta su número. El cuerpo no escribe nada en el pedal.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="step">5</span><h2 data-i18n="Constructor SysEx">Constructor SysEx</h2></div>
+          <div class="builder">
+            <label><span data-i18n="Clase">Clase</span> <input id="buildClass" value="01" size="3" spellcheck="false" autocomplete="off"></label>
+            <label><span data-i18n="Index">Index</span> <input id="buildIndex" value="00" size="3" spellcheck="false" autocomplete="off"></label>
+            <label class="grow"><span data-i18n="Payload (hex)">Payload (hex)</span> <input id="buildPayload" value="12 40" spellcheck="false" autocomplete="off"></label>
+          </div>
+          <div class="row">
+            <button id="btnBuild" class="btn" type="button" data-i18n="Construir">Construir</button>
+            <button id="btnSendBuilt" class="btn primary" type="button" disabled data-i18n="Enviar trama">Enviar trama</button>
+          </div>
+          <div class="frame-preview" id="buildPreviewWrap"><code id="buildPreview">…</code></div>
+          <div class="chips">
+            <button class="chip" type="button" data-example="12 40" data-i18n="Leer nombres (12 40)">Leer nombres (12 40)</button>
+            <button class="chip" type="button" data-example="12 41" data-i18n="Leer patch activo (12 41)">Leer patch activo (12 41)</button>
+            <button class="chip" type="button" data-example="12 43" data-i18n="Leer número de patch (12 43)">Leer número de patch (12 43)</button>
+            <button class="chip" type="button" data-example="11 49 00 00 00 00 01 00 00 00" data-i18n="NR ON (11 49 …)">NR ON (11 49 …)</button>
+          </div>
+          <p class="hint" data-i18n="El constructor puede enviar cualquier comando. Para cambiar de patch usa la sección de selección; evita los comandos de escritura si no estás seguro.">El constructor puede enviar cualquier comando. Para cambiar de patch usa la sección de selección; evita los comandos de escritura si no estás seguro.</p>
+          <details class="details">
+            <summary data-i18n="Enviar trama SysEx cruda (F0 … F7)">Enviar trama SysEx cruda (F0 … F7)</summary>
+            <textarea id="rawFrame" rows="2" spellcheck="false" placeholder="F0 00 0E 00 01 00 00 00 02 01 02 04 00 F7"></textarea>
+            <div class="row"><button id="btnSendRaw" class="btn" type="button" disabled data-i18n="Enviar trama cruda">Enviar trama cruda</button></div>
+          </details>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="step">6</span><h2 data-i18n="Monitor MIDI">Monitor MIDI</h2>
+            <div class="row compact">
+              <label class="check"><input type="checkbox" id="chkAutoscroll" checked> <span data-i18n="Auto-scroll">Auto-scroll</span></label>
+              <button id="btnClearLog" class="btn ghost small" type="button" data-i18n="Limpiar">Limpiar</button>
+            </div>
+          </div>
+          <div id="log" class="log"><div class="empty" data-i18n="Sin tráfico.">Sin tráfico.</div></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-editor" class="tab-panel" role="tabpanel" hidden>
+    <section class="card editor-patch">
+      <div class="card-head"><span class="step">E1</span><h2 data-i18n="Patch actual">Patch actual</h2></div>
+      <div class="patch-banner">
+        <button id="edPrev" class="patch-nav" type="button" title="Patch anterior" data-i18n-title="Patch anterior" disabled>‹</button>
+        <div class="patch-big">
+          <span id="edSlot" class="patch-num">--</span>
+          <strong id="edName" data-i18n="Sin patch">Sin patch</strong>
+        </div>
+        <button id="edNext" class="patch-nav" type="button" title="Patch siguiente" data-i18n-title="Patch siguiente" disabled>›</button>
+      </div>
+      <div class="row">
+        <label class="field"><span data-i18n="Patch">Patch</span>
+          <select id="edPatchSelect" disabled></select>
+        </label>
+        <button id="edSync" class="btn primary" type="button" disabled data-i18n="Leer estado actual">Leer estado actual</button>
+        <button id="edReadNames" class="btn" type="button" disabled data-i18n="Leer nombres">Leer nombres</button>
+        <label class="check"><input type="checkbox" id="edAuto"> <span data-i18n="Refrescar al seleccionar">Refrescar al seleccionar</span></label>
+        <label class="check"><input type="checkbox" id="edLive"> <span data-i18n="Live">Live</span></label>
+      </div>
+      <div id="edStatus" class="meta"></div>
+      <p class="hint" data-i18n="V2 no edita parámetros ni guarda en el pedal. «Leer estado actual» consulta el número de patch y lee su cuerpo; es solo lectura.">V2 no edita parámetros ni guarda en el pedal. «Leer estado actual» consulta el número de patch y lee su cuerpo; es solo lectura.</p>
+    </section>
+
+    <div class="editor-grid">
+      <div class="col">
+        <section class="card">
+          <div class="card-head"><span class="step">E2</span><h2 data-i18n="Footswitches A–D">Footswitches A–D</h2></div>
+          <div id="edFootswitches" class="fs-grid"></div>
+          <p class="hint" data-i18n="Cada footswitch carga el patch asignado. Las asignaciones se guardan en este navegador, no en el pedal. Pulsa «Asignar» para cambiar el slot (0–99).">Cada footswitch carga el patch asignado. Las asignaciones se guardan en este navegador, no en el pedal. Pulsa «Asignar» para cambiar el slot (0–99).</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="step">E3</span><h2 data-i18n="Escenas">Escenas</h2>
+            <span id="edScenesMeta" class="meta"></span>
+            <label class="gap-field"><span data-i18n="Gap">Gap</span> <input id="edGap" type="number" min="0" max="500" step="1" value="30"> <span data-i18n="ms">ms</span></label>
+          </div>
+          <div id="edScenes" class="scene-grid"></div>
+          <p class="hint" data-i18n="Cada patch tiene 8 escenas. En V2 cada escena guarda solo qué bloques están ON/OFF; no guarda parámetros ni cambia modelos. Se guardan en este navegador. Fuera de Live: pulsa una escena vacía para capturarla, una llena para recordarla; usa la × para borrarla. En Live: las escenas guardadas se recuerdan y no se pueden crear ni borrar.">Cada patch tiene 8 escenas. En V2 cada escena guarda solo qué bloques están ON/OFF; no guarda parámetros ni cambia modelos. Se guardan en este navegador. Fuera de Live: pulsa una escena vacía para capturarla, una llena para recordarla; usa la × para borrarla. En Live: las escenas guardadas se recuerdan y no se pueden crear ni borrar.</p>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card">
+          <div class="card-head"><span class="step">E4</span><h2 data-i18n="Cadena del patch">Cadena del patch</h2></div>
+          <div id="edChain" class="chain"><div class="empty" data-i18n="Lee el estado actual para ver la cadena.">Lee el estado actual para ver la cadena.</div></div>
+          <div id="edStats" class="stat-grid"></div>
+          <p id="edChainNote" class="hint"></p>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><span class="step">E5</span><h2 data-i18n="Datos del editor">Datos del editor</h2></div>
+          <div class="row">
+            <button id="edExport" class="btn" type="button" data-i18n="Exportar escenas y A–D">Exportar escenas y A–D</button>
+            <label class="btn file-btn"><span data-i18n="Importar…">Importar…</span><input id="edImport" type="file" accept="application/json,.json" hidden></label>
+          </div>
+          <p class="hint" data-i18n="Las escenas y las asignaciones A–D se guardan en este navegador. Exporta un JSON como copia de seguridad o para llevarlas a otro navegador. La importación reemplaza los datos actuales.">Las escenas y las asignaciones A–D se guardan en este navegador. Exporta un JSON como copia de seguridad o para llevarlas a otro navegador. La importación reemplaza los datos actuales.</p>
+          <p class="hint" data-i18n="Las funciones guiadas no escriben escenas, parámetros ni patches en la memoria del GP-5. El Constructor SysEx puede enviar comandos experimentales; úsalo con precaución.">Las funciones guiadas no escriben escenas, parámetros ni patches en la memoria del GP-5. El Constructor SysEx puede enviar comandos experimentales; úsalo con precaución.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">
+  <span data-i18n="GP-5 Studio V2 · prototipo no oficial. Sin relación con Valeton/Hotone. Úsalo bajo tu responsabilidad.">GP-5 Studio V2 · prototipo no oficial. Sin relación con Valeton/Hotone. Úsalo bajo tu responsabilidad.</span>
+  <span><span data-i18n="Protocolo comunitario:">Protocolo comunitario:</span>
+    <a href="https://rvalladares.com/gp5/sysex.php" target="_blank" rel="noreferrer">rvalladares</a> ·
+    <a href="https://github.com/drewmerc302/valeton-gp50" target="_blank" rel="noreferrer">drewmerc302</a> ·
+    <a href="https://opengp5.github.io/docs/platform/protocols/" target="_blank" rel="noreferrer">OpenGP5</a> ·
+    <a href="https://github.com/helvecioneto/gp5-wc" target="_blank" rel="noreferrer">gp5-wc</a>
+  </span>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<div id="helpModal" class="help-modal" hidden>
+  <div id="helpDialog" class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="help-head">
+      <div class="help-heading">
+        <span class="help-brand">HNO SISTEMS</span>
+        <div class="help-title-row">
+          <h2 id="helpTitle">GP5-STUDIO V2</h2>
+          <span class="help-kicker" data-i18n="Manual de usuario">Manual de usuario</span>
+        </div>
+      </div>
+      <button id="helpCloseX" class="btn ghost tiny" type="button" aria-label="Cerrar" data-i18n-aria-label="Cerrar">×</button>
+    </div>
+    <div id="helpBody" class="help-body" tabindex="0">
+      /*__HELP_CONTENT__*/
+    </div>
+    <div class="help-foot">
+      <a id="helpDownloadModal" class="btn primary" href="pdf/GP5-STUDIO_V2_Manual_HNO_SISTEMS.pdf" download="GP5-STUDIO_V2_Manual_HNO_SISTEMS.pdf" data-i18n="Descargar PDF">Descargar PDF</a>
+      <button id="helpClose" class="btn" type="button" data-i18n="Cerrar">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div id="bgModal" class="color-modal" hidden>
+  <div class="color-dialog bg-dialog" role="dialog" aria-modal="true" aria-labelledby="bgTitle">
+    <div class="color-head">
+      <h2 id="bgTitle" data-i18n="Fondo y textos">Fondo y textos</h2>
+      <button id="bgCloseX" class="btn ghost tiny" type="button" aria-label="Cerrar" data-i18n-aria-label="Cerrar">×</button>
+    </div>
+    <div class="bg-section">
+      <h3 data-i18n="Fondo">Fondo</h3>
+      <label class="bg-mode" for="bgMode"><span data-i18n="Fondo">Fondo</span>
+        <select id="bgMode">
+          <option value="official" data-i18n="Oficial">Oficial</option>
+          <option value="color" data-i18n="Color">Color</option>
+          <option value="url">URL</option>
+          <option value="image" data-i18n="Imagen local">Imagen local</option>
+        </select>
+      </label>
+      <div id="bgColorGroup" class="bg-color-row" hidden>
+        <label class="color-field" for="bgColor"><span data-i18n="Color">Color</span><input id="bgColor" type="color" value="#080b0f"></label>
+        <label class="color-field" for="bgHex"><span>HEX</span><input id="bgHex" type="text" maxlength="7" spellcheck="false" autocomplete="off"></label>
+        <label class="color-field" for="bgC"><span>C %</span><input id="bgC" type="number" min="0" max="100" step="1"></label>
+        <label class="color-field" for="bgM"><span>M %</span><input id="bgM" type="number" min="0" max="100" step="1"></label>
+        <label class="color-field" for="bgY"><span>Y %</span><input id="bgY" type="number" min="0" max="100" step="1"></label>
+        <label class="color-field" for="bgK"><span>K %</span><input id="bgK" type="number" min="0" max="100" step="1"></label>
+      </div>
+      <div id="bgUrlGroup" class="bg-url-row" hidden>
+        <label class="color-field" for="bgUrl"><span>URL</span><input id="bgUrl" type="url" placeholder="https://…" spellcheck="false" autocomplete="off"></label>
+      </div>
+      <div id="bgImageGroup" class="bg-image-row" hidden>
+        <div class="bg-file-row">
+          <label class="btn"><span data-i18n="Elegir imagen">Elegir imagen</span><input id="bgFile" type="file" accept="image/*" hidden></label>
+          <span id="bgFileInfo" class="bg-file-note"></span>
+        </div>
+      </div>
+    </div>
+    <div class="bg-section">
+      <h3 data-i18n="Textos">Textos</h3>
+      <div class="bg-role">
+        <label class="check"><input type="checkbox" id="ttlOn"> <span data-i18n="Títulos">Títulos</span></label>
+        <div id="ttlGroup" class="bg-color-row" hidden>
+          <label class="color-field" for="ttlColor"><span data-i18n="Color">Color</span><input id="ttlColor" type="color" value="#e7eef7"></label>
+          <label class="color-field" for="ttlHex"><span>HEX</span><input id="ttlHex" type="text" maxlength="7" spellcheck="false" autocomplete="off"></label>
+          <label class="color-field" for="ttlC"><span>C %</span><input id="ttlC" type="number" min="0" max="100" step="1"></label>
+          <label class="color-field" for="ttlM"><span>M %</span><input id="ttlM" type="number" min="0" max="100" step="1"></label>
+          <label class="color-field" for="ttlY"><span>Y %</span><input id="ttlY" type="number" min="0" max="100" step="1"></label>
+          <label class="color-field" for="ttlK"><span>K %</span><input id="ttlK" type="number" min="0" max="100" step="1"></label>
+        </div>
+      </div>
+      <div class="bg-role">
+        <label class="check"><input type="checkbox" id="subOn"> <span data-i18n="Subtítulos">Subtítulos</span></label>
+        <div id="subGroup" class="bg-color-row" hidden>
+          <label class="color-field" for="subColor"><span data-i18n="Color">Color</span><input id="subColor" type="color" value="#8da0b7"></label>
+          <label class="color-field" for="subHex"><span>HEX</span><input id="subHex" type="text" maxlength="7" spellcheck="false" autocomplete="off"></label>
+          <label class="color-field" for="subC"><span>C %</span><input id="subC" type="number" min="0" max="100" step="1"></label>
+          <label class="color-field" for="subM"><span>M %</span><input id="subM" type="number" min="0" max="100" step="1"></label>
+          <label class="color-field" for="subY"><span>Y %</span><input id="subY" type="number" min="0" max="100" step="1"></label>
+          <label class="color-field" for="subK"><span>K %</span><input id="subK" type="number" min="0" max="100" step="1"></label>
+        </div>
+      </div>
+      <div class="bg-role">
+        <label class="check"><input type="checkbox" id="fldOn"> <span data-i18n="Campos">Campos</span></label>
+        <div id="fldGroup" class="bg-color-row" hidden>
+          <label class="color-field" for="fldColor"><span data-i18n="Color">Color</span><input id="fldColor" type="color" value="#e7eef7"></label>
+          <label class="color-field" for="fldHex"><span>HEX</span><input id="fldHex" type="text" maxlength="7" spellcheck="false" autocomplete="off"></label>
+          <label class="color-field" for="fldC"><span>C %</span><input id="fldC" type="number" min="0" max="100" step="1"></label>
+          <label class="color-field" for="fldM"><span>M %</span><input id="fldM" type="number" min="0" max="100" step="1"></label>
+          <label class="color-field" for="fldY"><span>Y %</span><input id="fldY" type="number" min="0" max="100" step="1"></label>
+          <label class="color-field" for="fldK"><span>K %</span><input id="fldK" type="number" min="0" max="100" step="1"></label>
+        </div>
+      </div>
+    </div>
+    <p id="bgError" class="color-error" hidden></p>
+    <div class="row appearance-actions">
+      <button id="bgApply" class="btn primary" type="button" data-i18n="Aplicar">Aplicar</button>
+      <button id="bgReset" class="btn" type="button" data-i18n="Valores oficiales">Valores oficiales</button>
+      <button id="bgClose" class="btn ghost" type="button" data-i18n="Cerrar">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div id="colorModal" class="color-modal" hidden>
+  <div class="color-dialog" role="dialog" aria-modal="true" aria-labelledby="colorTitle">
+    <div class="color-head">
+      <h2 id="colorTitle" data-i18n="Color de acento">Color de acento</h2>
+      <button id="colorCloseX" class="btn ghost tiny" type="button" aria-label="Cerrar" data-i18n-aria-label="Cerrar">×</button>
+    </div>
+    <p class="hint" data-i18n="Elige un color por HEX o CMYK. CMYK se aproxima para pantalla; el color oficial se mantiene por defecto.">Elige un color por HEX o CMYK. CMYK se aproxima para pantalla; el color oficial se mantiene por defecto.</p>
+    <div class="color-picker-row">
+      <label class="color-field" for="colorPicker"><span data-i18n="Color">Color</span><input id="colorPicker" type="color" value="#39d5c0"></label>
+      <label class="color-field" for="colorHex"><span>HEX</span><input id="colorHex" type="text" value="#39D5C0" maxlength="7" spellcheck="false" autocomplete="off"></label>
+    </div>
+    <div class="color-cmyk">
+      <label class="color-field" for="colorC"><span>C %</span><input id="colorC" type="number" min="0" max="100" step="1" value="0"></label>
+      <label class="color-field" for="colorM"><span>M %</span><input id="colorM" type="number" min="0" max="100" step="1" value="0"></label>
+      <label class="color-field" for="colorY"><span>Y %</span><input id="colorY" type="number" min="0" max="100" step="1" value="0"></label>
+      <label class="color-field" for="colorK"><span>K %</span><input id="colorK" type="number" min="0" max="100" step="1" value="0"></label>
+    </div>
+    <div class="color-preview">
+      <span class="color-field" data-i18n="Vista previa">Vista previa</span>
+      <span id="colorPreview" class="color-preview-swatch" aria-hidden="true"></span>
+    </div>
+    <p id="colorError" class="color-error" data-i18n="Color no válido. Usa un HEX de 3 o 6 dígitos o valores CMYK entre 0 y 100." hidden>Color no válido. Usa un HEX de 3 o 6 dígitos o valores CMYK entre 0 y 100.</p>
+    <div class="row color-actions">
+      <button id="colorApply" class="btn primary" type="button" data-i18n="Aplicar">Aplicar</button>
+      <button id="colorReset" class="btn" type="button" data-i18n="Color oficial">Color oficial</button>
+      <button id="colorClose" class="btn ghost" type="button" data-i18n="Cerrar">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script id="gp5-lang-data">/*__LANG_DATA__*/</script>
+<script id="gp5-i18n">/*__I18N__*/</script>
+<script id="fx-map" type="application/json">/*__FX_MAP__*/</script>
+<script id="gp5-protocol">
+/*__PROTOCOL__*/
+</script>
+<script id="gp5-store">
+/*__STORE__*/
+</script>
+<script id="gp5-app">
+/*__APP__*/
+</script>
+<script id="gp5-theme">
+/*__THEME__*/
+</script>
+<script id="gp5-appearance">
+/*__APPEARANCE__*/
+</script>
+<script id="gp5-help">
+/*__HELP__*/
+</script>
+</body>
+</html>

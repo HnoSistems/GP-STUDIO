@@ -2,7 +2,7 @@
 
 Presentación de los proyectos **GP SERIE STUDIO** (abreviatura **GPS-STUDIO**) y GP-5 Studio. El index está publicado con GitHub Pages:
 
-https://hnosistems.github.io/GP-STUDIO/
+https://hnosistems.github.io/GPS-STUDIO/
 
 ## Fases
 

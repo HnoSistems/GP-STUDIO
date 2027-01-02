@@ -1,8 +1,8 @@
-﻿# GP SERIE STUDIO 1.8.0
+# GP SERIE STUDIO 1.8.0
 
 **Autor:** Hno. Sistem  
 **Estado:** prototipo visual con lectura, edición en vivo, 4 modelos de interfaz, 7 temas de color, 9 idiomas, manual y Monitor MIDI  
-**Carpeta:** `gp_studio`
+**Carpeta:** `GP SERIE STUDIO 1.8.0`
 
 GP SERIE STUDIO es una suite de efectos con apariencia de rig para los Valeton **GP-5** y **GP-180**: chasis metálico, pantalla LCD, pedalboard, perillas y biblioteca. También se abrevia **GPS-STUDIO**.
 
@@ -255,7 +255,7 @@ Las capturas de GP-5 y GP-180 se generaron con dispositivos WebMIDI simulados; e
 Abre `index.html` en **Chrome o Edge** de escritorio. También puedes servirlo localmente:
 
 ```powershell
-cd "C:\Users\SamHouse\Downloads\OTROS SOFTWARE\gp_studio"
+cd "C:\Users\SamHouse\Downloads\OTROS SOFTWARE\GP SERIE STUDIO 1.8.0"
 py -3 -m http.server 8780
 ```
 
@@ -322,7 +322,7 @@ Puertos esperados en Windows:
 ## Estructura
 
 ```text
-gp_studio/
+GP SERIE STUDIO/
   index.html              estructura, iconos SVG y paneles
   css/studio.css          tema visual completo y responsive
   css/themes.css          siete paletas de color para los cuatro modelos

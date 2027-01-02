@@ -44,4 +44,4 @@ Los botones usan rutas relativas, por lo que funcionan tanto en local como en Gi
 
 - `index.html`, `styles.css`, `presentation.js`: presentación.
 - `favicon.svg`, `preview.png`: recursos.
-- `gp5_web_prototype/`, `gp5_studio_v1/`, `gp5_studio_v2/`, `gp5_studio_v3/`, `gp_studio 1.8.0/`: proyectos publicados.
+- `gp5_web_prototype/`, `gp5_studio_v1/`, `gp5_studio_v2/`, `gp5_studio_v3/`, `GP SERIE STUDIO 1.8.0/`: proyectos publicados.

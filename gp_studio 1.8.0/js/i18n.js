@@ -1,4 +1,4 @@
-/* GP Studio 1.8.0 — motor de idiomas.
+/* GP SERIE STUDIO 1.8.0 — motor de idiomas.
  * Las claves son el texto fuente en español. Los nombres propios
  * (presets, modelos, marcas y siglas de hardware) no se traducen.
  */

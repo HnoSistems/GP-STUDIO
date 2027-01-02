@@ -1,4 +1,4 @@
-/* GP Studio - catálogo real de modelos y parámetros.
+/* GP SERIE STUDIO - catálogo real de modelos y parámetros.
  * Derivado localmente de los datos de Valeton Suite 2.1.0 (module150_data.json y fxid_ring_gp5.json).
  * Uso local del prototipo; revisa ATTRIBUTION.md antes de redistribuir.
  */

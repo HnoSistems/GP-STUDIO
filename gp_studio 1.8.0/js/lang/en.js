@@ -1,4 +1,4 @@
-/* GP Studio 1.8.0 — en translations. Base curada V2 + completado automático; revisar antes de publicar. */
+/* GP SERIE STUDIO 1.8.0 — en translations. Base curada V2 + completado automático; revisar antes de publicar. */
 (function(root){
   "use strict";
   const d = root.GP_STUDIO_LANG_DATA || (root.GP_STUDIO_LANG_DATA = {});
@@ -128,7 +128,7 @@
   "DSP real del GP-180 si aparece un comando": "DSP actual GP-180 if a command appears",
   "Edición en vivo de modelos, bypass y parámetros, sin guardar en memoria.": "Live edition of models, bypass and parameters, without saving in memory.",
   "El «MASTER» y otros controles físicos del GP-5/GP-180 se pueden incorporar si aportan valor real.": "The “MASTER” and other physical GP-5/GP-180 controls can be incorporated if they add real value.",
-  "el archivo no contiene escenas de GP Studio compatibles.": "The file does not contain compatible GP Studio scenes.",
+  "el archivo no contiene escenas de GP SERIE STUDIO compatibles.": "The file does not contain compatible GP SERIE STUDIO scenes.",
   "El bloque ya está al final de la cadena.": "The block is already at the end of the chain.",
   "El bloque ya está al inicio de la cadena.": "The block is already at the beginning of the chain.",
   "El GP-180 no confirmó el estado de los bloques (se releyó {actual} y se esperaba {expected}).": "The GP-180 did not confirm the state of the blocks ({actual} was reread and {expected} was expected).",
@@ -188,14 +188,14 @@
   "firmware V{version}": "firmware V{version}",
   "Fondo": "Background",
   "Galería de colores": "color gallery",
-  "GP Studio necesita JavaScript para la vista interactiva.": "GP Studio requires JavaScript for the interactive view.",
+  "GP SERIE STUDIO necesita JavaScript para la vista interactiva.": "GP SERIE STUDIO requires JavaScript for the interactive view.",
   "GP-180 · control tipo={type} · arg={arg} · seq={seq} · idx={idx}": "GP-180 · control type={type} · arg={arg} · seq={seq} · idx={idx}",
   "GP-180 · paquete total={total} · offset={offset} · seq={seq} · idx={idx}": "GP-180 · total packet={total} · offset={offset} · seq={seq} · idx={idx}",
   "GP-180 · trama SysEx no reconocida": "GP-180 · frame SysEx not recognized",
   "GP-5 · clase=0x{class} · idx={idx} · len={len} · CRC {status}": "GP-5 · class=0x{class} · idx={idx} · len={len} · CRC {status}",
   "Guardar modelo, parámetro, orden y bypass en el preset": "Save model, parameter, order and bypass in the preset",
   "IDEAS": "IDEAS",
-  "Ideas para GP Studio": "Ideas for GP Studio",
+  "Ideas para GP SERIE STUDIO": "Ideas for GP SERIE STUDIO",
   "Idioma": "Language",
   "Imagen local": "Local image",
   "Imágenes específicas por modelo": "Model-specific images",
@@ -232,9 +232,9 @@
   "local": "local",
   "local · {count}/{total}": "local · {count}/{total}",
   "Los nombres se leyeron, pero el cuerpo del patch no está disponible.": "The names were read, but the body of the patch is not available.",
-  "Manual de GP Studio": "GP Studio Manual",
+  "Manual de GP SERIE STUDIO": "GP SERIE STUDIO Manual",
   "Manual de usuario": "User manual",
-  "Manual de usuario de GP Studio 1.8.0. El visor y el PDF usan el mismo contenido.": "GP Studio 1.8.0 User Manual. The viewer and the PDF use the same content.",
+  "Manual de usuario de GP SERIE STUDIO 1.8.0. El visor y el PDF usan el mismo contenido.": "GP SERIE STUDIO 1.8.0 User Manual. The viewer and the PDF use the same content.",
   "Manual de usuario integrado y descarga en PDF.": "Integrated user manual and download in PDF.",
   "Mapa del proyecto con Graphify.": "Project map with Graphify.",
   "Mapa Graphify": "Graphify map",
@@ -395,8 +395,8 @@
   "Usar perillas": "Use knobs",
   "Usar faders": "Use faders",
   "Elegir perillas o faders": "Choose knobs or faders",
-  "El arte de efectos y dispositivos es propio de GP Studio (dirección Clean Rig).": "Effect and device artwork is GP Studio's own (Clean Rig direction).",
-  "Prototipo no oficial. Imágenes de dispositivos y efectos: arte propio de GP Studio (Clean Rig). Consulta ATTRIBUTION.md. Protocolo comunitario: rvalladares · drewmerc302 · OpenGP5 · gp5-wc.": "Unofficial prototype. Device and effect artwork: GP Studio original (Clean Rig). See ATTRIBUTION.md. Community protocol: rvalladares · drewmerc302 · OpenGP5 · gp5-wc.",
+  "El arte de efectos y dispositivos es propio de GP SERIE STUDIO (dirección Clean Rig).": "Effect and device artwork is GP SERIE STUDIO's own (Clean Rig direction).",
+  "Prototipo no oficial. Imágenes de dispositivos y efectos: arte propio de GP SERIE STUDIO (Clean Rig). Consulta ATTRIBUTION.md. Protocolo comunitario: rvalladares · drewmerc302 · OpenGP5 · gp5-wc.": "Unofficial prototype. Device and effect artwork: GP SERIE STUDIO original (Clean Rig). See ATTRIBUTION.md. Community protocol: rvalladares · drewmerc302 · OpenGP5 · gp5-wc.",
   "No oficial · sin afiliación con Valeton": "Unofficial · not affiliated with Valeton"
 };
 })(typeof window !== "undefined" ? window : globalThis);

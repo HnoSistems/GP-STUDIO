@@ -1,6 +1,6 @@
-# GP Studio · Presentación
+# GP SERIE STUDIO · Presentación
 
-Presentación de los proyectos GP Studio y GP-5 Studio. El index está publicado con GitHub Pages:
+Presentación de los proyectos **GP SERIE STUDIO** (abreviatura **GPS-STUDIO**) y GP-5 Studio. El index está publicado con GitHub Pages:
 
 https://hnosistems.github.io/GP-STUDIO/
 
@@ -14,7 +14,7 @@ El index agrupa los proyectos en tres fases:
    - GP5 Studio V2
    - GP5 Studio V3
 2. **Fase Inicial**
-   - GP Studio 1.8.0
+   - GP SERIE STUDIO 1.8.0
 3. **Versión Actualizada**
    - Reservada para la versión más reciente cuando se publique.
 

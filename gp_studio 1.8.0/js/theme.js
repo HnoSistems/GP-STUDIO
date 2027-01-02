@@ -1,4 +1,4 @@
-/* GP Studio 1.8.0 — temas visuales.
+/* GP SERIE STUDIO 1.8.0 — temas visuales.
  * Cuatro modelos de unidad y siete colores compartidos, aplicados en vivo
  * y guardados en localStorage. La paleta también sirve como utilidad de color
  * para el fondo de la pestaña Fondo.

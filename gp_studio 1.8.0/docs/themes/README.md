@@ -1,4 +1,4 @@
-# Temas visuales — GP Studio 1.8.0
+# Temas visuales — GP SERIE STUDIO 1.8.0
 
 Los siete temas de color y los cuatro modelos de unidad ya están integrados en **Ajustes → Tema**.
 

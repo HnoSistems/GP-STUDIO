@@ -1,4 +1,4 @@
-/* GP Studio 1.8.0 — zh-Hans translations. Base curada V2 + completado automático; revisar antes de publicar. */
+/* GP SERIE STUDIO 1.8.0 — zh-Hans translations. Base curada V2 + completado automático; revisar antes de publicar. */
 (function(root){
   "use strict";
   const d = root.GP_STUDIO_LANG_DATA || (root.GP_STUDIO_LANG_DATA = {});
@@ -128,7 +128,7 @@
   "DSP real del GP-180 si aparece un comando": "DSP实际GP-180如果命令出现",
   "Edición en vivo de modelos, bypass y parámetros, sin guardar en memoria.": "模型、旁路和参数的实时版本，无需保存在内存中。",
   "El «MASTER» y otros controles físicos del GP-5/GP-180 se pueden incorporar si aportan valor real.": "如果“MASTER”和其他物理GP-5/GP-180控件能够增加实际价值，则可以将其纳入其中。",
-  "el archivo no contiene escenas de GP Studio compatibles.": "该文件不包含兼容的 GP Studio 场景。",
+  "el archivo no contiene escenas de GP SERIE STUDIO compatibles.": "该文件不包含兼容的 GP SERIE STUDIO 场景。",
   "El bloque ya está al final de la cadena.": "该块已经位于链的末端。",
   "El bloque ya está al inicio de la cadena.": "该块已经位于链的开头。",
   "El GP-180 no confirmó el estado de los bloques (se releyó {actual} y se esperaba {expected}).": "GP-180 未确认块的状态（{actual} 已重读，{expected} 是预期的）。",
@@ -188,14 +188,14 @@
   "firmware V{version}": "固件V{version}",
   "Fondo": "背景",
   "Galería de colores": "色彩画廊",
-  "GP Studio necesita JavaScript para la vista interactiva.": "GP Studio 需要 JavaScript 才能实现交互式视图。",
+  "GP SERIE STUDIO necesita JavaScript para la vista interactiva.": "GP SERIE STUDIO 需要 JavaScript 才能实现交互式视图。",
   "GP-180 · control tipo={type} · arg={arg} · seq={seq} · idx={idx}": "GP-180 · 控制类型={type} · arg={arg} · seq={seq} · idx={idx}",
   "GP-180 · paquete total={total} · offset={offset} · seq={seq} · idx={idx}": "GP-180 · 总数据包={total} · 偏移量={offset} · seq={seq} · idx={idx}",
   "GP-180 · trama SysEx no reconocida": "GP-180·帧SysEx无法识别",
   "GP-5 · clase=0x{class} · idx={idx} · len={len} · CRC {status}": "GP-5·类=0x{class}·idx={idx}·len={len}·CRC{status}",
   "Guardar modelo, parámetro, orden y bypass en el preset": "在预设中保存模型、参数、顺序和旁路",
   "IDEAS": "创意",
-  "Ideas para GP Studio": "GP Studio 的想法",
+  "Ideas para GP SERIE STUDIO": "GP SERIE STUDIO 的想法",
   "Idioma": "语言",
   "Imagen local": "本地图片",
   "Imágenes específicas por modelo": "特定于型号的图像",
@@ -232,9 +232,9 @@
   "local": "当地的",
   "local · {count}/{total}": "本地 · {count}/{total}",
   "Los nombres se leyeron, pero el cuerpo del patch no está disponible.": "名称已读取，但补丁正文不可用。",
-  "Manual de GP Studio": "GP Studio 说明书",
+  "Manual de GP SERIE STUDIO": "GP SERIE STUDIO 说明书",
   "Manual de usuario": "用户手册",
-  "Manual de usuario de GP Studio 1.8.0. El visor y el PDF usan el mismo contenido.": "GP Studio 1.8.0 用户手册。查看器和 PDF 使用相同的内容。",
+  "Manual de usuario de GP SERIE STUDIO 1.8.0. El visor y el PDF usan el mismo contenido.": "GP SERIE STUDIO 1.8.0 用户手册。查看器和 PDF 使用相同的内容。",
   "Manual de usuario integrado y descarga en PDF.": "集成的用户手册和下载在PDF。",
   "Mapa del proyecto con Graphify.": "带有Graphify的项目地图。",
   "Mapa Graphify": "Graphify 地图",
@@ -395,8 +395,8 @@
   "Usar perillas": "使用旋钮",
   "Usar faders": "使用推子",
   "Elegir perillas o faders": "选择旋钮或推子",
-  "El arte de efectos y dispositivos es propio de GP Studio (dirección Clean Rig).": "效果和设备的图像为 GP Studio 原创艺术（Clean Rig 风格）。",
-  "Prototipo no oficial. Imágenes de dispositivos y efectos: arte propio de GP Studio (Clean Rig). Consulta ATTRIBUTION.md. Protocolo comunitario: rvalladares · drewmerc302 · OpenGP5 · gp5-wc.": "非官方原型。设备及效果图像：GP Studio 原创（Clean Rig）。请参阅 ATTRIBUTION.md。社区协议：rvalladares · drewmerc302 · OpenGP5 · gp5-wc。",
+  "El arte de efectos y dispositivos es propio de GP SERIE STUDIO (dirección Clean Rig).": "效果和设备的图像为 GP SERIE STUDIO 原创艺术（Clean Rig 风格）。",
+  "Prototipo no oficial. Imágenes de dispositivos y efectos: arte propio de GP SERIE STUDIO (Clean Rig). Consulta ATTRIBUTION.md. Protocolo comunitario: rvalladares · drewmerc302 · OpenGP5 · gp5-wc.": "非官方原型。设备及效果图像：GP SERIE STUDIO 原创（Clean Rig）。请参阅 ATTRIBUTION.md。社区协议：rvalladares · drewmerc302 · OpenGP5 · gp5-wc。",
   "No oficial · sin afiliación con Valeton": "非官方 · 与 Valeton 无关联"
 };
 })(typeof window !== "undefined" ? window : globalThis);

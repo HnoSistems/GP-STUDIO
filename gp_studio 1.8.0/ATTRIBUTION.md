@@ -1,8 +1,8 @@
-# Atribución y licencias de assets y datos — GP Studio 1.8.0
+# Atribución y licencias de assets y datos — GP SERIE STUDIO 1.8.0
 
-> **Licencia y avisos:** el código, la documentación y el arte propio Clean Rig están bajo licencia MIT (`LICENSE`). Los datos derivados de Valeton Suite no están cubiertos por esa licencia; su riesgo residual se documenta en `NOTICE`. GP Studio no está afiliado ni patrocinado por Valeton.
+> **Licencia y avisos:** el código, la documentación y el arte propio Clean Rig están bajo licencia MIT (`LICENSE`). Los datos derivados de Valeton Suite no están cubiertos por esa licencia; su riesgo residual se documenta en `NOTICE`. GP SERIE STUDIO no está afiliado ni patrocinado por Valeton.
 
-Los archivos de la carpeta `assets/` son arte propio de GP Studio, creados para esta versión por **Hno. Sistem** con la dirección visual **Clean Rig**. No son renders de Valeton Suite ni reproducen logos, nombres de modelos, siluetas o trade dress de Valeton.
+Los archivos de la carpeta `assets/` son arte propio de GP SERIE STUDIO, creados para esta versión por **Hno. Sistem** con la dirección visual **Clean Rig**. No son renders de Valeton Suite ni reproducen logos, nombres de modelos, siluetas o trade dress de Valeton.
 
 ## Apariencia
 
@@ -10,7 +10,7 @@ Los archivos de la carpeta `assets/` son arte propio de GP Studio, creados para 
 
 ## Derechos
 
-El arte de `assets/` es creación propia de GP Studio y puede distribuirse con el proyecto. No se han copiado ni incluido renders de Valeton Suite. Las marcas Valeton, GP-5 y GP-180 pertenecen a sus titulares; GP Studio no está afiliado a Valeton.
+El arte de `assets/` es creación propia de GP SERIE STUDIO y puede distribuirse con el proyecto. No se han copiado ni incluido renders de Valeton Suite. Las marcas Valeton, GP-5 y GP-180 pertenecen a sus titulares; GP SERIE STUDIO no está afiliado a Valeton.
 
 El código HTML, CSS, JavaScript, los iconos SVG de interfaz, el logotipo y el arte de `assets/` fueron creados para este proyecto por **Hno. Sistem** en la versión 1.8.0.
 
@@ -44,13 +44,13 @@ Los proyectos locales **GP-5 Studio V1/V2/V3** se revisaron como referencia. V1/
 
 ## Temas, formas y galería
 
-Los cuatro modelos de unidad (Default, Rack, Pedalera de piso y Sistema modular) y las siete paletas (plateado, blanco, azul, verde, dorado, rosado y naranja) son diseño propio de GP Studio. Las 28 imágenes de `docs/themes/models/` se generaron desde la propia app con un GP-180 simulado y el preset `VOX AC30`; no son fotografías de hardware real. El arte de dispositivos y efectos que aparece dentro de esas capturas es el arte propio de GP Studio (Clean Rig).
+Los cuatro modelos de unidad (Default, Rack, Pedalera de piso y Sistema modular) y las siete paletas (plateado, blanco, azul, verde, dorado, rosado y naranja) son diseño propio de GP SERIE STUDIO. Las 28 imágenes de `docs/themes/models/` se generaron desde la propia app con un GP-180 simulado y el preset `VOX AC30`; no son fotografías de hardware real. El arte de dispositivos y efectos que aparece dentro de esas capturas es el arte propio de GP SERIE STUDIO (Clean Rig).
 
 ## Idiomas, manual y Graphify
 
 La interfaz de 1.8.0 se traduce a nueve idiomas (español, inglés, portugués de Brasil, francés, alemán, italiano, japonés, coreano y chino simplificado). Los diccionarios de `js/lang/` usan como base las traducciones de GP-5 Studio V2 del mismo autor donde la clave coincide y se completan con traducción automática asistida. No son traducciones profesionales; deben revisarse antes de publicar.
 
-El manual de usuario `manual/manual.html` y su PDF `docs/GP-Studio-1.8-Manual-ES.pdf` son propios de GP Studio, están escritos en español y describen esta versión. El visor de la pestaña Ayuda carga ese mismo documento.
+El manual de usuario `manual/manual.html` y su PDF `docs/GP-Studio-1.8-Manual-ES.pdf` son propios de GP SERIE STUDIO, están escritos en español y describen esta versión. El visor de la pestaña Ayuda carga ese mismo documento.
 
 El mapa del proyecto se genera con **Graphify** y se publica en `graphify-out/` (`graph.json`, `graph.html`, `GRAPH_REPORT.md`). Es un artefacto de análisis del proyecto, no un dato del pedal.
 
@@ -60,4 +60,4 @@ El indicador de DSP del GP-180 de 1.8.0 no usa datos de Valeton: es una estimaci
 
 ## Marcas
 
-Valeton, GP-5 y GP-180 son marcas de sus respectivos propietarios. GP Studio es un proyecto no oficial y no está afiliado a Valeton.
+Valeton, GP-5 y GP-180 son marcas de sus respectivos propietarios. GP SERIE STUDIO es un proyecto no oficial y no está afiliado a Valeton.

@@ -1,4 +1,4 @@
-# Ideas y decisiones abiertas — GP Studio 1.8.0
+# Ideas y decisiones abiertas — GP SERIE STUDIO 1.8.0
 
 Autor: Hno. Sistem  
 Semilla de trabajo: prototipo visual de una suite para Valeton GP-5 y GP-180.
@@ -60,7 +60,7 @@ El objetivo es que una persona que use el pedal reconozca el lenguaje del equipo
    El LCD es un guiño al hardware, pero tiene un idioma visual propio. ¿Lo acercamos más al display real del GP-180/GP-5 o lo dejamos como una pantalla de la app?
 
 4. **Arte de los efectos.**  
-   Se aplicó la dirección Clean Rig: 19 imágenes de efectos y 2 de dispositivo, creadas para GP Studio. Ya no se usan renders de Valeton Suite.
+   Se aplicó la dirección Clean Rig: 19 imágenes de efectos y 2 de dispositivo, creadas para GP SERIE STUDIO. Ya no se usan renders de Valeton Suite.
 
 5. **Selector de modelo.**  
    Se combinan el desplegable del bloque activo y la modal por doble clic; AMP usa ambos. Revisar si conviene mantener los dos accesos o dejar solo la modal en la versión pública.
@@ -106,7 +106,7 @@ El objetivo es que una persona que use el pedal reconozca el lenguaje del equipo
 - Generador de presets a partir de recetas.
 - Setlists.
 - Modo lectura / escritura con candado por modelo.
-- Exportación de `graph.html`/documentación del propio GP Studio (Graphify ya está instalado).
+- Exportación de `graph.html`/documentación del propio GP SERIE STUDIO (Graphify ya está instalado).
 
 ## Qué quitar o evitar
 

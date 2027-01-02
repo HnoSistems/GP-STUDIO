@@ -1,4 +1,4 @@
-/* GP Studio 1.8.0 — fondo oficial, color sólido, URL o imagen local.
+/* GP SERIE STUDIO 1.8.0 — fondo oficial, color sólido, URL o imagen local.
  * Usa las utilidades de color de theme.js y persiste en localStorage.
  */
 (function (root) {

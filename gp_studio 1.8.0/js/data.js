@@ -1,6 +1,6 @@
-/* GP Studio - datos de concepto visual.
+/* GP SERIE STUDIO - datos de concepto visual.
  * Los modelos y parámetros de este archivo son de demostración; los datos reales se leen del pedal y el catálogo de modelos está en real-catalog.js.
- * Las imágenes de efectos y dispositivos son arte propio de GP Studio (Clean Rig).
+ * Las imágenes de efectos y dispositivos son arte propio de GP SERIE STUDIO (Clean Rig).
  */
 (function () {
   'use strict';

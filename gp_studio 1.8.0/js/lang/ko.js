@@ -1,4 +1,4 @@
-/* GP Studio 1.8.0 — ko translations. Base curada V2 + completado automático; revisar antes de publicar. */
+/* GP SERIE STUDIO 1.8.0 — ko translations. Base curada V2 + completado automático; revisar antes de publicar. */
 (function(root){
   "use strict";
   const d = root.GP_STUDIO_LANG_DATA || (root.GP_STUDIO_LANG_DATA = {});
@@ -128,7 +128,7 @@
   "DSP real del GP-180 si aparece un comando": "DSP 실제 GP-180 명령이 나타나는 경우",
   "Edición en vivo de modelos, bypass y parámetros, sin guardar en memoria.": "메모리에 저장하지 않고 모델, 바이패스 및 매개변수를 실시간으로 편집합니다.",
   "El «MASTER» y otros controles físicos del GP-5/GP-180 se pueden incorporar si aportan valor real.": "실제 가치를 추가하는 경우 \"MASTER\" 및 기타 물리적 GP-5/GP-180 컨트롤을 통합할 수 있습니다.",
-  "el archivo no contiene escenas de GP Studio compatibles.": "파일에 호환되는 GP Studio 장면이 포함되어 있지 않습니다.",
+  "el archivo no contiene escenas de GP SERIE STUDIO compatibles.": "파일에 호환되는 GP SERIE STUDIO 장면이 포함되어 있지 않습니다.",
   "El bloque ya está al final de la cadena.": "블록은 이미 체인의 끝에 있습니다.",
   "El bloque ya está al inicio de la cadena.": "블록은 이미 체인의 시작 부분에 있습니다.",
   "El GP-180 no confirmó el estado de los bloques (se releyó {actual} y se esperaba {expected}).": "GP-180는 블록 상태를 확인하지 않았습니다({actual}는 다시 읽었고 {expected}는 예상되었습니다).",
@@ -188,14 +188,14 @@
   "firmware V{version}": "펌웨어 V{version}",
   "Fondo": "배경",
   "Galería de colores": "컬러 갤러리",
-  "GP Studio necesita JavaScript para la vista interactiva.": "GP Studio 대화형 보기를 위해서는 JavaScript가 필요합니다.",
+  "GP SERIE STUDIO necesita JavaScript para la vista interactiva.": "GP SERIE STUDIO 대화형 보기를 위해서는 JavaScript가 필요합니다.",
   "GP-180 · control tipo={type} · arg={arg} · seq={seq} · idx={idx}": "GP-180 · 제어 유형={type} · 인수={arg} · seq={seq} · idx={idx}",
   "GP-180 · paquete total={total} · offset={offset} · seq={seq} · idx={idx}": "GP-180 · 총 패킷={total} · 오프셋={offset} · seq={seq} · idx={idx}",
   "GP-180 · trama SysEx no reconocida": "GP-180 · 프레임 SysEx 인식되지 않음",
   "GP-5 · clase=0x{class} · idx={idx} · len={len} · CRC {status}": "GP-5 · 클래스=0x{class} · idx={idx} · len={len} · CRC {status}",
   "Guardar modelo, parámetro, orden y bypass en el preset": "모델, 매개변수, 순서 및 바이패스를 프리셋에 저장",
   "IDEAS": "아이디어",
-  "Ideas para GP Studio": "GP Studio에 대한 아이디어",
+  "Ideas para GP SERIE STUDIO": "GP SERIE STUDIO에 대한 아이디어",
   "Idioma": "언어",
   "Imagen local": "로컬 이미지",
   "Imágenes específicas por modelo": "모델별 이미지",
@@ -232,9 +232,9 @@
   "local": "현지의",
   "local · {count}/{total}": "지역 · {count}/{total}",
   "Los nombres se leyeron, pero el cuerpo del patch no está disponible.": "이름은 읽었지만 패치 본문을 사용할 수 없습니다.",
-  "Manual de GP Studio": "GP Studio 수동",
+  "Manual de GP SERIE STUDIO": "GP SERIE STUDIO 수동",
   "Manual de usuario": "사용자 설명서",
-  "Manual de usuario de GP Studio 1.8.0. El visor y el PDF usan el mismo contenido.": "GP Studio 1.8.0 사용자 매뉴얼. 뷰어와 PDF는 동일한 콘텐츠를 사용합니다.",
+  "Manual de usuario de GP SERIE STUDIO 1.8.0. El visor y el PDF usan el mismo contenido.": "GP SERIE STUDIO 1.8.0 사용자 매뉴얼. 뷰어와 PDF는 동일한 콘텐츠를 사용합니다.",
   "Manual de usuario integrado y descarga en PDF.": "통합된 사용자 매뉴얼 및 다운로드는 PDF에 있습니다.",
   "Mapa del proyecto con Graphify.": "Graphify를 사용한 프로젝트 지도.",
   "Mapa Graphify": "Graphify 맵",
@@ -395,8 +395,8 @@
   "Usar perillas": "노브 사용",
   "Usar faders": "페이더 사용",
   "Elegir perillas o faders": "노브 또는 페이더 선택",
-  "El arte de efectos y dispositivos es propio de GP Studio (dirección Clean Rig).": "효과 및 장치 이미지는 GP Studio 자체 제작 아트입니다(Clean Rig 방향).",
-  "Prototipo no oficial. Imágenes de dispositivos y efectos: arte propio de GP Studio (Clean Rig). Consulta ATTRIBUTION.md. Protocolo comunitario: rvalladares · drewmerc302 · OpenGP5 · gp5-wc.": "비공식 프로토타입. 장치 및 효과 아트: GP Studio 자체 제작(Clean Rig). ATTRIBUTION.md를 참조하세요. 커뮤니티 프로토콜: rvalladares · drewmerc302 · OpenGP5 · gp5-wc.",
+  "El arte de efectos y dispositivos es propio de GP SERIE STUDIO (dirección Clean Rig).": "효과 및 장치 이미지는 GP SERIE STUDIO 자체 제작 아트입니다(Clean Rig 방향).",
+  "Prototipo no oficial. Imágenes de dispositivos y efectos: arte propio de GP SERIE STUDIO (Clean Rig). Consulta ATTRIBUTION.md. Protocolo comunitario: rvalladares · drewmerc302 · OpenGP5 · gp5-wc.": "비공식 프로토타입. 장치 및 효과 아트: GP SERIE STUDIO 자체 제작(Clean Rig). ATTRIBUTION.md를 참조하세요. 커뮤니티 프로토콜: rvalladares · drewmerc302 · OpenGP5 · gp5-wc.",
   "No oficial · sin afiliación con Valeton": "비공식 · Valeton과 제휴하지 않음"
 };
 })(typeof window !== "undefined" ? window : globalThis);

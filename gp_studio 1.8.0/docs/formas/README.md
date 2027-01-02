@@ -1,6 +1,6 @@
 # Formas visuales del multiefecto
 
-Las cuatro formas ya están integradas en GP Studio como modelos reales dentro de **Ajustes → Tema**:
+Las cuatro formas ya están integradas en GP SERIE STUDIO como modelos reales dentro de **Ajustes → Tema**:
 
 | Modelo | Estado | Qué cambia |
 |---|---|---|

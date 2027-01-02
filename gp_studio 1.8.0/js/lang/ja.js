@@ -1,4 +1,4 @@
-/* GP Studio 1.8.0 — ja translations. Base curada V2 + completado automático; revisar antes de publicar. */
+/* GP SERIE STUDIO 1.8.0 — ja translations. Base curada V2 + completado automático; revisar antes de publicar. */
 (function(root){
   "use strict";
   const d = root.GP_STUDIO_LANG_DATA || (root.GP_STUDIO_LANG_DATA = {});
@@ -128,7 +128,7 @@
   "DSP real del GP-180 si aparece un comando": "コマンドが表示された場合は、DSP 実際のGP-180",
   "Edición en vivo de modelos, bypass y parámetros, sin guardar en memoria.": "モデル、バイパス、パラメータをメモリに保存せずにライブ編集します。",
   "El «MASTER» y otros controles físicos del GP-5/GP-180 se pueden incorporar si aportan valor real.": "「MASTER」およびその他の物理的なGP-5/GP-180 コントロールは、実際の価値を追加する場合に組み込むことができます。",
-  "el archivo no contiene escenas de GP Studio compatibles.": "ファイルには互換性のある GP Studio シーンが含まれていません。",
+  "el archivo no contiene escenas de GP SERIE STUDIO compatibles.": "ファイルには互換性のある GP SERIE STUDIO シーンが含まれていません。",
   "El bloque ya está al final de la cadena.": "ブロックはすでにチェーンの終端にあります。",
   "El bloque ya está al inicio de la cadena.": "ブロックはすでにチェーンの先頭にあります。",
   "El GP-180 no confirmó el estado de los bloques (se releyó {actual} y se esperaba {expected}).": "GP-180 はブロックの状態を確認しませんでした ({actual} は再読み取りされ、{expected} が予期されていました)。",
@@ -188,14 +188,14 @@
   "firmware V{version}": "ファームウェア V{version}",
   "Fondo": "背景",
   "Galería de colores": "カラーギャラリー",
-  "GP Studio necesita JavaScript para la vista interactiva.": "GP Studio の対話型ビューには JavaScript が必要です。",
+  "GP SERIE STUDIO necesita JavaScript para la vista interactiva.": "GP SERIE STUDIO の対話型ビューには JavaScript が必要です。",
   "GP-180 · control tipo={type} · arg={arg} · seq={seq} · idx={idx}": "GP-180 · 制御タイプ={type} · arg={arg} · seq={seq} · idx={idx}",
   "GP-180 · paquete total={total} · offset={offset} · seq={seq} · idx={idx}": "GP-180 · パケット合計={total} · オフセット={offset} · シーケンス={seq} · idx={idx}",
   "GP-180 · trama SysEx no reconocida": "GP-180 · フレーム SysEx が認識されません",
   "GP-5 · clase=0x{class} · idx={idx} · len={len} · CRC {status}": "GP-5 · クラス=0x{class} · idx={idx} · len={len} · CRC {status}",
   "Guardar modelo, parámetro, orden y bypass en el preset": "モデル、パラメータ、オーダー、バイパスをプリセットに保存",
   "IDEAS": "アイデア",
-  "Ideas para GP Studio": "GP Studio のアイデア",
+  "Ideas para GP SERIE STUDIO": "GP SERIE STUDIO のアイデア",
   "Idioma": "言語",
   "Imagen local": "ローカル画像",
   "Imágenes específicas por modelo": "モデル固有の画像",
@@ -232,9 +232,9 @@
   "local": "地元",
   "local · {count}/{total}": "ローカル · {count}/{total}",
   "Los nombres se leyeron, pero el cuerpo del patch no está disponible.": "名前は読み取れましたが、パッチの本体は利用できません。",
-  "Manual de GP Studio": "GP Studio マニュアル",
+  "Manual de GP SERIE STUDIO": "GP SERIE STUDIO マニュアル",
   "Manual de usuario": "ユーザーマニュアル",
-  "Manual de usuario de GP Studio 1.8.0. El visor y el PDF usan el mismo contenido.": "GP Studio 1.8.0 ユーザーマニュアル。ビューアと PDF は同じコンテンツを使用します。",
+  "Manual de usuario de GP SERIE STUDIO 1.8.0. El visor y el PDF usan el mismo contenido.": "GP SERIE STUDIO 1.8.0 ユーザーマニュアル。ビューアと PDF は同じコンテンツを使用します。",
   "Manual de usuario integrado y descarga en PDF.": "統合されたユーザーマニュアルとPDF でのダウンロード。",
   "Mapa del proyecto con Graphify.": "Graphify のプロジェクト マップ。",
   "Mapa Graphify": "Graphify マップ",
@@ -395,8 +395,8 @@
   "Usar perillas": "ノブを使う",
   "Usar faders": "フェーダーを使う",
   "Elegir perillas o faders": "ノブまたはフェーダーを選択",
-  "El arte de efectos y dispositivos es propio de GP Studio (dirección Clean Rig).": "エフェクトとデバイスのアートは GP Studio 独自のものです（Clean Rig ディレクション）。",
-  "Prototipo no oficial. Imágenes de dispositivos y efectos: arte propio de GP Studio (Clean Rig). Consulta ATTRIBUTION.md. Protocolo comunitario: rvalladares · drewmerc302 · OpenGP5 · gp5-wc.": "非公式プロトタイプ。デバイスとエフェクトのアート: GP Studio オリジナル（Clean Rig）。ATTRIBUTION.md を参照してください。コミュニティ プロトコル: rvalladares · drewmerc302 · OpenGP5 · gp5-wc。",
+  "El arte de efectos y dispositivos es propio de GP SERIE STUDIO (dirección Clean Rig).": "エフェクトとデバイスのアートは GP SERIE STUDIO 独自のものです（Clean Rig ディレクション）。",
+  "Prototipo no oficial. Imágenes de dispositivos y efectos: arte propio de GP SERIE STUDIO (Clean Rig). Consulta ATTRIBUTION.md. Protocolo comunitario: rvalladares · drewmerc302 · OpenGP5 · gp5-wc.": "非公式プロトタイプ。デバイスとエフェクトのアート: GP SERIE STUDIO オリジナル（Clean Rig）。ATTRIBUTION.md を参照してください。コミュニティ プロトコル: rvalladares · drewmerc302 · OpenGP5 · gp5-wc。",
   "No oficial · sin afiliación con Valeton": "非公式 · Valeton とは提携していません"
 };
 })(typeof window !== "undefined" ? window : globalThis);

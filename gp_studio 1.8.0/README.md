@@ -1,14 +1,14 @@
-﻿# GP Studio 1.8.0
+﻿# GP SERIE STUDIO 1.8.0
 
 **Autor:** Hno. Sistem  
 **Estado:** prototipo visual con lectura, edición en vivo, 4 modelos de interfaz, 7 temas de color, 9 idiomas, manual y Monitor MIDI  
 **Carpeta:** `gp_studio`
 
-GP Studio es una suite de efectos con apariencia de rig para los Valeton **GP-5** y **GP-180**: chasis metálico, pantalla LCD, pedalboard, perillas y biblioteca.
+GP SERIE STUDIO es una suite de efectos con apariencia de rig para los Valeton **GP-5** y **GP-180**: chasis metálico, pantalla LCD, pedalboard, perillas y biblioteca. También se abrevia **GPS-STUDIO**.
 
 ## Licencia y avisos
 
-El código, la documentación y el arte propio Clean Rig están bajo licencia MIT; consulta `LICENSE`. Los datos de catálogo derivados de Valeton Suite no están cubiertos por esa licencia y se mantienen con el riesgo residual documentado en `NOTICE`. Valeton, GP-5, GP-180 y los nombres de modelos se usan solo como referencia de compatibilidad; GP Studio no está afiliado ni patrocinado por Valeton.
+El código, la documentación y el arte propio Clean Rig están bajo licencia MIT; consulta `LICENSE`. Los datos de catálogo derivados de Valeton Suite no están cubiertos por esa licencia y se mantienen con el riesgo residual documentado en `NOTICE`. Valeton, GP-5, GP-180 y los nombres de modelos se usan solo como referencia de compatibilidad; GP SERIE STUDIO no está afiliado ni patrocinado por Valeton.
 
 ## Novedades de 1.8.0
 
@@ -18,7 +18,7 @@ El código, la documentación y el arte propio Clean Rig están bajo licencia MI
 - **Perillas o faders:** el panel de Parámetros permite elegir cómo se muestran los controles del bloque activo, sin perder los valores ni la edición en vivo.
 - **Fondo:** fondo oficial, color sólido, URL o imagen local redimensionada.
 - **Nueve idiomas:** Español, English, Português (Brasil), Français, Deutsch, Italiano, 日本語, 한국어 y 中文 (简体).
-- **Ayuda integrada:** visor del manual propio de GP Studio, descarga en PDF y enlace al mapa Graphify.
+- **Ayuda integrada:** visor del manual propio de GP SERIE STUDIO, descarga en PDF y enlace al mapa Graphify.
 - **Graphify:** mapa del proyecto generado en `graphify-out/`.
 - Se mantienen el bypass bidireccional, la selección de preset, las perillas o faders, el DSP estimado, el Monitor MIDI, las 8 escenas locales y la exportación/importación JSON.
 
@@ -214,7 +214,7 @@ El gráfico se genera con `graphify_build` y se actualiza cuando cambia el códi
   {
     "format": "gp-studio-scenes",
     "version": 1,
-    "app": "GP Studio",
+    "app": "GP SERIE STUDIO",
     "appVersion": "1.8.0",
     "exportedAt": "....",
     "scenes": {
@@ -269,7 +269,7 @@ No necesita Node, backend, API key ni conexión a internet. Para WebMIDI hay que
 
 1. Cierra **Valeton Suite** para que no ocupe el puerto MIDI.
 2. Conecta el GP-5 o el GP-180 por **USB de datos** y enciéndelo.
-3. Abre GP Studio en Chrome/Edge.
+3. Abre GP SERIE STUDIO en Chrome/Edge.
 4. Pulsa **Conectar MIDI** y acepta el permiso.
 5. Espera a que termine la lectura; la cadena del patch activo aparecerá en el pedalboard.
 6. Abre **Biblioteca** y toca un preset.
@@ -351,9 +351,9 @@ gp_studio/
 
 ## Recursos visuales y datos
 
-Las imágenes de dispositivos y efectos son arte propio de GP Studio (dirección **Clean Rig**) y no provienen de Valeton Suite. El catálogo de modelos/parámetros y los `algId` se derivaron de los datos de esa instalación (`module_data.json`, `module150_data.json`, `fxid_ring_gp5.json`) y se conservan con el riesgo residual aceptado y documentado en `NOTICE`; no hay autorización expresa de Valeton. Revisa `LICENSE`, `NOTICE` y `ATTRIBUTION.md`.
+Las imágenes de dispositivos y efectos son arte propio de GP SERIE STUDIO (dirección **Clean Rig**) y no provienen de Valeton Suite. El catálogo de modelos/parámetros y los `algId` se derivaron de los datos de esa instalación (`module_data.json`, `module150_data.json`, `fxid_ring_gp5.json`) y se conservan con el riesgo residual aceptado y documentado en `NOTICE`; no hay autorización expresa de Valeton. Revisa `LICENSE`, `NOTICE` y `ATTRIBUTION.md`.
 
-El coste de DSP usado para la estimación local no viene de Valeton: es una aproximación propia basada en tipos de bloque, cantidad de parámetros y referencias públicas sobre el orden de magnitud de amplificadores y gabinetes. Los iconos de interfaz y el logotipo de GP Studio son SVG originales.
+El coste de DSP usado para la estimación local no viene de Valeton: es una aproximación propia basada en tipos de bloque, cantidad de parámetros y referencias públicas sobre el orden de magnitud de amplificadores y gabinetes. Los iconos de interfaz y el logotipo de GP SERIE STUDIO son SVG originales.
 
 Las traducciones de la interfaz usan como base las cadenas de GP-5 Studio V2 que coinciden y se completan de forma asistida por máquina. No son traducciones profesionales; conviene revisarlas con hablantes nativos antes de publicar. El manual integrado está en español.
 
@@ -371,7 +371,7 @@ Las traducciones de la interfaz usan como base las cadenas de GP-5 Studio V2 que
   - [lucanenni/valeton-gp150-editor](https://github.com/lucanenni/valeton-gp150-editor)
 - `js/midi-read.js` es una implementación propia. No se copió código de los proyectos GPL; se usaron hechos de protocolo documentados y el formato de los mensajes de edición en vivo.
 - Las notas locales de **GP-5 Studio V2** (`../gp5_studio_v2/md/PROTOCOL.md`) documentan las plantillas `0x47`/`0x48` usadas aquí; V3 aportó el parser de parámetros por `algId`. V3 es una copia base de `drewmerc302/valeton-gp50`.
-- El **Monitor MIDI** sigue la idea y el formato de registro de GP-5 Studio V2, adaptado a la conexión actual y al modal de GP Studio.
+- El **Monitor MIDI** sigue la idea y el formato de registro de GP-5 Studio V2, adaptado a la conexión actual y al modal de GP SERIE STUDIO.
 
 ## Próximos pasos
 
@@ -390,7 +390,7 @@ Nada de lo anterior se ejecuta todavía. Esta versión edita en vivo y no guarda
 
 - Tema: pestaña Tema en orden Fondo/Tema/Idioma/Ayuda, 4 modelos y 7 colores por modelo, galería de 28 imágenes, cambio en vivo, persistencia y comprobación de que el fondo personalizado conserva prioridad.
 - Arte: 19 imágenes de efectos y 2 de dispositivo con dirección Clean Rig; 28 capturas de la galería, 13 previews y las referencias de temas/formas regeneradas sin imágenes de Valeton.
-- Formas: las 3 formas nuevas conservan la selección de bloque, la captura de escenas y la modal de modelos. El Rack fue recompuesto con orejas exteriores, pantalla grande a la izquierda, bloque activo y parámetros al centro, escenas a la derecha, cadena inferior y cabecera GP STUDIO · RACK CONSOLE; se midió sin solapes a 1600, 1440, 1226, 1024, 945 y 760 px, también con bloques de 8 parámetros.
+- Formas: las 3 formas nuevas conservan la selección de bloque, la captura de escenas y la modal de modelos. El Rack fue recompuesto con orejas exteriores, pantalla grande a la izquierda, bloque activo y parámetros al centro, escenas a la derecha, cadena inferior y cabecera GP SERIE STUDIO · RACK CONSOLE; se midió sin solapes a 1600, 1440, 1226, 1024, 945 y 760 px, también con bloques de 8 parámetros.
 - Fondo: los cuatro modos (Oficial, Color, URL e Imagen local) se probaron; la sección Textos y sus colores de títulos, subtítulos y campos se eliminaron.
 - Parámetros: selector Perillas/Faders, bloques de 6 y 8 controles, cambio de vista conservando valores, faders con clic y teclado, preferencia persistente y etiquetas en Español/English; sin solapes en Rack.
 - Idiomas: los nueve diccionarios cargan; se verificaron cambios a English y 日本語 y vuelta a Español, incluidos textos estáticos y dinámicos.

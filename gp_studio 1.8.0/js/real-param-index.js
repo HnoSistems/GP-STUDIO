@@ -1,4 +1,4 @@
-/* GP Studio — índices de parámetros (algId) derivados de Valeton Suite 2.1.0.
+/* GP SERIE STUDIO — índices de parámetros (algId) derivados de Valeton Suite 2.1.0.
  * Uso local del prototipo; revisa ATTRIBUTION.md antes de redistribuir.
  */
 (function () {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GP Studio 1.8 — Manual de usuario</title>
+  <title>GP SERIE STUDIO 1.8 — Manual de usuario</title>
   <style>
     :root {
       color-scheme: dark;
@@ -82,13 +82,13 @@
 <body>
   <header>
     <div class="kicker">Manual de usuario</div>
-    <h1>GP Studio 1.8.0</h1>
+    <h1>GP SERIE STUDIO 1.8.0</h1>
     <div class="sub">Rig visual y editor WebMIDI para Valeton GP-5 y GP-180</div>
     <div class="meta">Hno. Sistem · Diciembre de 2026 · Prototipo no oficial · Manual en español</div>
   </header>
 
   <div class="notice">
-    <strong>Antes de conectar:</strong> cierra Valeton Suite y la app móvil del pedal. La edición se hace en vivo y no guarda presets en la memoria del equipo. Haz tu respaldo desde Valeton Suite. El DSP mostrado por GP Studio es una estimación local, no una lectura del GP-180.
+    <strong>Antes de conectar:</strong> cierra Valeton Suite y la app móvil del pedal. La edición se hace en vivo y no guarda presets en la memoria del equipo. Haz tu respaldo desde Valeton Suite. El DSP mostrado por GP SERIE STUDIO es una estimación local, no una lectura del GP-180.
   </div>
 
   <nav class="toc" aria-label="Contenido">
@@ -111,7 +111,7 @@
 
   <section id="presentacion">
     <h2>1. Presentación</h2>
-    <p>GP Studio es una aplicación web local con apariencia de rig para consultar y editar en vivo los Valeton GP-5 y GP-180 por USB-MIDI. No necesita backend, cuenta, API key ni conexión a internet.</p>
+    <p>GP SERIE STUDIO es una aplicación web local con apariencia de rig para consultar y editar en vivo los Valeton GP-5 y GP-180 por USB-MIDI. No necesita backend, cuenta, API key ni conexión a internet.</p>
     <p>La interfaz se compone de una pantalla azul, una pedalboard con la cadena real, un bloque activo con modelos y perillas, escenas locales y una biblioteca de presets. El botón de engranaje junto a IDEAS abre los ajustes de apariencia, idioma y ayuda.</p>
     <div class="note">La edición, el bypass, el orden de bloques y el cambio de preset son en vivo. No se envía ninguna orden de guardado de preset a la memoria del pedal.</div>
   </section>
@@ -121,7 +121,7 @@
     <ol>
       <li>Cierra Valeton Suite y la app móvil del pedal.</li>
       <li>Conecta el pedal por un cable USB de datos y enciéndelo.</li>
-      <li>Abre GP Studio en Chrome o Edge de escritorio.</li>
+      <li>Abre GP SERIE STUDIO en Chrome o Edge de escritorio.</li>
       <li>Pulsa <strong>CONECTAR MIDI</strong> y acepta el permiso MIDI/SysEx.</li>
     </ol>
     <p>La detección usa los nombres <code>GP-5 0</code>/<code>GP-5 1</code> y <code>Valeton GP-180 Subdevice 0</code>/<code>Subdevice 1</code>. En el diálogo de Detección MIDI se pueden ver los puertos, el firmware leído, el patch activo y los avisos de lectura.</p>
@@ -160,7 +160,7 @@
       <li>Re Pág./Av Pág. para saltos grandes.</li>
       <li>Inicio/Fin para mínimo/máximo.</li>
     </ul>
-    <p>Los valores de parámetros se leen desde el patch y se confirman al releer. Al cambiar de modelo, el pedal puede reinicializar parámetros, por eso GP Studio vuelve a leer.</p>
+    <p>Los valores de parámetros se leen desde el patch y se confirman al releer. Al cambiar de modelo, el pedal puede reinicializar parámetros, por eso GP SERIE STUDIO vuelve a leer.</p>
   </section>
 
   <section id="mover">
@@ -176,7 +176,7 @@
 
   <section id="dsp">
     <h2>6. DSP estimado</h2>
-    <p>El GP-180 muestra un indicador de DSP con icono de memoria y porcentaje. Como el protocolo comunitario no entrega el porcentaje real, GP Studio lo estima localmente.</p>
+    <p>El GP-180 muestra un indicador de DSP con icono de memoria y porcentaje. Como el protocolo comunitario no entrega el porcentaje real, GP SERIE STUDIO lo estima localmente.</p>
     <ul>
       <li>Normal: menos de 60 %.</li>
       <li>Media-alta: de 60 % a 84 %.</li>
@@ -263,21 +263,21 @@
       <li>Las escrituras de modelo/parámetro en GP-5 y el reordenamiento GP-180 están pendientes de validar en hardware real.</li>
       <li>No se muestran datos demo: sin conexión, la pantalla lo indica.</li>
     </ul>
-    <div class="note">No uses GP Studio para escribir presets en la memoria del pedal sin un respaldo previo y una prueba en un slot sacrificial.</div>
+    <div class="note">No uses GP SERIE STUDIO para escribir presets en la memoria del pedal sin un respaldo previo y una prueba en un slot sacrificial.</div>
   </section>
 
   <section id="creditos">
     <h2>12. Créditos</h2>
-    <p>GP Studio es un prototipo no oficial de Hno. Sistem, sin afiliación con Valeton o Hotone.</p>
+    <p>GP SERIE STUDIO es un prototipo no oficial de Hno. Sistem, sin afiliación con Valeton o Hotone.</p>
     <p>Protocolo comunitario: <a href="https://rvalladares.com/gp5/sysex.php" target="_blank" rel="noreferrer">rvalladares</a> · <a href="https://github.com/drewmerc302/valeton-gp50" target="_blank" rel="noreferrer">drewmerc302</a> · <a href="https://opengp5.github.io/docs/platform/protocols/" target="_blank" rel="noreferrer">OpenGP5</a> · <a href="https://github.com/helvecioneto/gp5-wc" target="_blank" rel="noreferrer">gp5-wc</a>.</p>
-    <p>Las imágenes de dispositivos y efectos son arte propio de GP Studio (dirección Clean Rig). No provienen de Valeton Suite. El catálogo y los algId sí se derivaron de datos de Valeton Suite; consulta <code>ATTRIBUTION.md</code>.</p>
+    <p>Las imágenes de dispositivos y efectos son arte propio de GP SERIE STUDIO (dirección Clean Rig). No provienen de Valeton Suite. El catálogo y los algId sí se derivaron de datos de Valeton Suite; consulta <code>ATTRIBUTION.md</code>.</p>
 <p>El código y el arte propios están bajo licencia MIT; consulta <code>LICENSE</code> y <code>NOTICE</code>. Los datos de catálogo derivados de Valeton Suite se mantienen con el riesgo residual documentado en <code>NOTICE</code>; no hay una autorización expresa de Valeton.</p>
     <p>Herramientas comunitarias consultadas para el protocolo y la edición: majabojarska/Valeton-GP180-Rev-Eng, VLTN-Tone-Studio, lucanenni/valeton-gp150-editor, GP-5 Studio V1/V2/V3 y las referencias de Valeton Suite.</p>
     <p>El mapa del proyecto se genera con Graphify y se conserva en <code>graphify-out/</code>.</p>
   </section>
 
   <footer>
-    GP Studio 1.8.0 · Manual de usuario · Hno. Sistem · Diciembre de 2026
+    GP SERIE STUDIO 1.8.0 · Manual de usuario · Hno. Sistem · Diciembre de 2026
   </footer>
 </body>
 </html>

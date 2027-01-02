@@ -1,4 +1,4 @@
-/* GP Studio 1.8.0 — lectura, selección y edición en vivo por WebMIDI.
+/* GP SERIE STUDIO 1.8.0 — lectura, selección y edición en vivo por WebMIDI.
  * Las operaciones en vivo no guardan presets en la memoria del pedal.
  *
  * GP-5: consulta de nombres (0x40), patch activo (0x41/0x43), selección por

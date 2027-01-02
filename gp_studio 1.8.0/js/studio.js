@@ -1,4 +1,4 @@
-/* GP Studio 1.8.0 — interacción en vivo con el pedal.
+/* GP SERIE STUDIO 1.8.0 — interacción en vivo con el pedal.
  * Lee, selecciona, edita modelos, bypass, parámetros y orden en GP-180, y
  * recuerda escenas locales. Incluye Monitor MIDI sobre la pantalla azul.
  * Los cambios en vivo no guardan presets en la memoria del pedal.
@@ -1937,7 +1937,7 @@
       capturedAt: new Date().toISOString()
     });
     if (!saveSceneStore()) {
-      console.warn('GP Studio: no se pudieron guardar las escenas en localStorage.');
+      console.warn('GP SERIE STUDIO: no se pudieron guardar las escenas en localStorage.');
     }
     renderAll();
   }
@@ -1982,7 +1982,7 @@
     const payload = {
       format: 'gp-studio-scenes',
       version: 1,
-      app: 'GP Studio',
+      app: 'GP SERIE STUDIO',
       appVersion: DATA.version || '1.8.0',
       exportedAt: new Date().toISOString(),
       scenes: state.scenes
@@ -2012,7 +2012,7 @@
       return sanitizeSceneStore(raw.scenes);
     }
     if (raw.gp5 || raw.gp180) return sanitizeSceneStore(raw);
-    throw new Error(t('el archivo no contiene escenas de GP Studio compatibles.'));
+    throw new Error(t('el archivo no contiene escenas de GP SERIE STUDIO compatibles.'));
   }
 
   function countScenes(store) {
